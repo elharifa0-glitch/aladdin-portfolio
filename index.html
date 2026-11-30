@@ -264,6 +264,8 @@ html[lang="en"] .followers b{font-stretch:70%}
 .job .shots img{width:100%;height:100%;border:0;border-radius:0;object-fit:cover;background:#111;transition:transform .5s var(--ease)}
 .shots a:hover img{transform:scale(1.05)}
 @media (max-width:700px){.shots{grid-template-columns:repeat(2,1fr)}}
+.shots-l{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:18px}
+.shots-l+.shots{margin-top:8px}
 .agency{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--mute);margin-top:12px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
 @media(max-width:720px){.job{grid-template-columns:56px 1fr;padding:20px;gap:16px}.job img{width:56px;height:56px;border-radius:12px}.job .side{grid-column:1/-1;justify-items:start;text-align:start;grid-auto-flow:column;justify-content:start;align-items:center;gap:14px}}
@@ -649,12 +651,17 @@ const JOBS=[
  {logo:"nervehq",wide:1,now:1,name:{en:"Nerve HQ",ar:"Nerve HQ"},f:null,url:"https://www.linkedin.com/company/nervehq",
   role:{en:"Video for a B2B AI platform",ar:"فيديو لمنصة AI للشركات"},
   pts:{en:["I write, shoot and edit the videos","A LinkedIn series for people who run companies"],ar:["بكتب الفيديوهات وبصوّرها وبمنتجها","سلسلة على لينكدإن للناس اللي بتدير شركات"]},tags:["LinkedIn","B2B","SaaS"]},
- {logo:"connecta",name:{en:"Connecta Play",ar:"Connecta Play"},f:null,url:null,agency:1,photos:6,
+ {logo:"connecta",name:{en:"Connecta Play",ar:"Connecta Play"},f:null,url:null,agency:1,photos:[{d:"connecta",n:6}],
   role:{en:"Event photographer",ar:"مصوّر فوتوغرافي في الإيفنت"},
   pts:{en:["Photographed Connecta Play, the gaming zone at Cairo ICT","Players, the live leaderboard stage and the winners"],ar:["صوّرت Connecta Play، منطقة الجيمنج في Cairo ICT","اللاعيبة، مسرح الليدربورد اللايف، والفايزين"]},tags:["Photography","Events","Gaming"]},
- {logo:"redbull",name:{en:"Red Bull",ar:"Red Bull"},f:null,url:null,agency:1,
-  role:{en:"Event photographer",ar:"مصوّر فوتوغرافي في الإيفنتات"},
-  pts:{en:["Photographed Red Bull gaming events"],ar:["صوّرت إيفنتات Red Bull للجيمنج"]},tags:["Photography","Events"]},
+ {logo:"ess",name:{en:"Esports Summit · ESS 25",ar:"Esports Summit · ESS 25"},f:null,url:null,agency:1,
+  role:{en:"Event and behind-the-scenes photographer",ar:"مصوّر فوتوغرافي للإيفنت وخلف الكواليس"},
+  pts:{en:["Behind the scenes: player and team portraits in the studio","Photographed the FC Mobile tournament: the studio set, the control room and the crew"],ar:["خلف الكواليس: بورتريهات للاعيبة والتيمات في الاستوديو","صوّرت بطولة FC Mobile: ديكور الاستوديو، غرفة الكنترول، والكرو"]},tags:["Photography","BTS","Esports"],
+  photos:[{d:"ess/bts",n:6,l:{en:"Behind the scenes",ar:"خلف الكواليس"}},{d:"ess/fc",n:6,l:{en:"FC Mobile tournament",ar:"بطولة FC Mobile"}}]},
+ {logo:"redbull",name:{en:"Red Bull M.E.O.",ar:"Red Bull M.E.O."},f:null,url:null,agency:1,
+  role:{en:"Studio and behind-the-scenes photographer",ar:"مصوّر فوتوغرافي للاستوديو وخلف الكواليس"},
+  pts:{en:["Photographed the live-stream studio of Red Bull M.E.O. (PUBG Mobile National Championship)","The set, the control room and the crew behind the stream"],ar:["صوّرت استوديو اللايف ستريم بتاع Red Bull M.E.O. (بطولة PUBG Mobile الوطنية)","الديكور، غرفة الكنترول، والكرو اللي ورا الستريم"]},tags:["Photography","Live stream","BTS"],
+  photos:[{d:"redbull",n:6}]},
  {logo:"mpl",name:{en:"MPL MENA · Mobile Legends",ar:"MPL MENA · موبايل ليجندز"},f:null,url:null,
   role:{en:"Event photographer",ar:"مصوّر فوتوغرافي في الإيفنت"},
   pts:{en:["Photographed the MPL event"],ar:["صوّرت إيفنت MPL"]},tags:["Photography","Esports"]}
@@ -704,8 +711,8 @@ const WORK=[
 ];
 const GROUPS={all:null,"2xko":"2XKO",qabda:{en:"Qabda",ar:"قبضة"},infinix:"Infinix",lazeez:{en:"Lazeez El Sham",ar:"لذيذ الشام"},b2c:"CompuArt B2C",b2b:"CompuArt B2B",nerve:"Nerve HQ"};
 const GLOGO={"2xko":"2xko",qabda:"qabda",infinix:"infinix",lazeez:"lazeez",b2c:"compuart",b2b:"compuart",nerve:"nervehq"};
-const LOGOS=["gl","fwz","qabda","redbull","2xko","infinix","mpl","connecta","compuart","nervehq","elturkey","lazeez"];
-const LNAME={gl:"Gamers Lounge",fwz:"FWZ",qabda:{en:"Qabda",ar:"قبضة"},redbull:"Red Bull","2xko":"2XKO",infinix:"Infinix",mpl:"MPL MENA",connecta:"Connecta Play",compuart:"CompuArt",nervehq:"Nerve HQ",elturkey:{en:"El Turkey Group",ar:"التركي جروب"},lazeez:{en:"Lazeez El Sham",ar:"لذيذ الشام"}};
+const LOGOS=["gl","fwz","qabda","redbull","2xko","infinix","mpl","connecta","ess","compuart","nervehq","elturkey","lazeez"];
+const LNAME={gl:"Gamers Lounge",fwz:"FWZ",qabda:{en:"Qabda",ar:"قبضة"},redbull:"Red Bull","2xko":"2XKO",infinix:"Infinix",mpl:"MPL MENA",connecta:"Connecta Play",ess:"ESS 25",compuart:"CompuArt",nervehq:"Nerve HQ",elturkey:{en:"El Turkey Group",ar:"التركي جروب"},lazeez:{en:"Lazeez El Sham",ar:"لذيذ الشام"}};
 const TOOLS=["Premiere Pro","Photoshop","ChatGPT","Claude","ElevenLabs","Canva",{n:"Jira",d:{en:"1 year",ar:"سنة"}},{n:"Odoo",d:{en:"4 months",ar:"4 شهور"}}];
 const TH=new Set(["7581866171146784008","7584501612803001620","7673119208703528200","li7526570401485881344","li7525482532868521984","li7523670992246976512","li7522946229237088256","li7520756350897774592","li7520032666377830400","li7518220315320066049","li7517494716297441280","li7515682868812132353","7702832627035770133","7674953908250365201","7673575762233969936","7686086845595274503","fb1057209213729841","fb1084867821033044","fb1627232165425836","fb2315854579260129","fb2454589875074671","fb1060962209734755","7590024074282142992","7584805008894610708","7634651636220054792","7635258428973124871","7635663145482079505","7635669343023435025","7637529228568792328","DfnLsftAXRM","DffdX0kj3Aj","DdO1ZQnj8eE","Dc3OxrsjQ8Z","Dc1g2-akRE2","DdkEvmDj6Qg","DdRaKk3DDxy","Dd9geEMFNk_","DfB9FoKoOXE","DfRgvEKicse","DfT-ju-CXhk","DfnLpn4jdig","Dfkm3Exil0_"]);
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
@@ -763,7 +770,7 @@ function render(){
   $("#exp").innerHTML=JOBS.map(j=>`<article class="job${j.wide?" wide-logo":""}" id="job-${j.logo}">
     <img src="assets/${j.logo}.jpg" alt="${j.name.en}" loading="lazy">
     <div><h3>${j.name[lang]}</h3><div class="role">${j.role[lang]}</div><ul>${j.pts[lang].map(p=>`<li>${p}</li>`).join("")}</ul>
-      <div class="tags">${j.tags.map(x=>`<span class="pill">${x}</span>`).join("")}</div>${j.agency?`<p class="agency">${t.agency}</p>`:""}${j.photos?`<div class="shots">${Array.from({length:j.photos},(_,i)=>`<a href="assets/${j.logo}/${i+1}.jpg" target="_blank" rel="noopener"><img src="assets/${j.logo}/${i+1}s.jpg" alt="${j.name.en} photo ${i+1}" loading="lazy"></a>`).join("")}</div>`:""}</div>
+      <div class="tags">${j.tags.map(x=>`<span class="pill">${x}</span>`).join("")}</div>${j.agency?`<p class="agency">${t.agency}</p>`:""}${j.photos?j.photos.map(g=>`${g.l?`<p class="shots-l mono">${g.l[lang]}</p>`:""}<div class="shots">${Array.from({length:g.n},(_,i)=>`<a href="assets/${g.d}/${i+1}.jpg" target="_blank" rel="noopener"><img src="assets/${g.d}/${i+1}s.jpg" alt="${j.name.en} photo ${i+1}" loading="lazy"></a>`).join("")}</div>`).join(""):""}</div>
     <div class="side">${j.now?`<span class="pill now">● ${t.current}</span>`:""}${j.f?`<div class="followers"><b class="tc">${j.f}</b><span>${j.m?t.views:t.followers}</span></div>`:""}${j.vid!=null?`<button class="link" type="button" data-play="${j.vid}">▶ ${t.watch}</button>`:j.url?`<a class="link" href="${j.url}" target="_blank" rel="noopener">${t.visit} ↗</a>`:""}</div>
   </article>`).join("");
   renderFilters();renderGrid(false);
