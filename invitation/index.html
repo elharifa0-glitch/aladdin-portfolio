@@ -27,79 +27,52 @@ body.lock{overflow:hidden;height:100svh}
 
 <!-- ===== INTRO: real envelope ===== -->
 <style>
-#intro{position:fixed;inset:0;z-index:50;overflow:hidden;background:#e9ddcb;perspective:1500px;transition:opacity 1.2s ease}
-#intro.gone{opacity:0;pointer-events:none}
-#intro .stage{transform-style:preserve-3d;animation:float 6s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translate(-50%,-50%) rotateX(0) rotateY(0)}50%{transform:translate(-50%,-50%) rotateX(2.5deg) rotateY(-2deg)}}
-.open .stage{animation:none}
-.lay{position:absolute;inset:0;background:center/100% 100% no-repeat}
+#intro{position:fixed;inset:0;z-index:50;overflow:hidden;background:#e9ddcb}
+#intro .stage{will-change:transform}
+.lay,.zoom,.sw,.sat,.pw,.pc,.flap,.fsh{position:absolute;inset:0}
+.lay{background:center/100% 100% no-repeat}
 .cardbg{background-image:url(img/card.jpg)}
-/* satin with straight band, split in two for the diamond opening */
-.sw{position:absolute;inset:0;transition:transform 1.4s cubic-bezier(.7,0,.3,1),opacity 1.2s ease}
-.sat{position:absolute;inset:0;background:url(img/satin2.jpg) center/100% 100%;transition:clip-path 1.5s cubic-bezier(.65,0,.3,1)}
-.sw.l .sat{clip-path:polygon(0 0,50.2% 0,50.2% 50.2%,50.2% 50.2%,50.2% 50.2%,50.2% 100%,0 100%)}
-.sw.r .sat{clip-path:polygon(100% 0,49.8% 0,49.8% 50.2%,49.8% 50.2%,49.8% 50.2%,49.8% 100%,100% 100%)}
-.part .sw{filter:drop-shadow(0 0 10px rgba(90,60,30,.4))}
-.part .sw.l .sat{clip-path:polygon(0 0,50% 0,50% 27%,27% 50.2%,50% 73%,50% 100%,0 100%)}
-.part .sw.r .sat{clip-path:polygon(100% 0,50% 0,50% 27%,73% 50.2%,50% 73%,50% 100%,100% 100%)}
-.away .sw.l{transform:translateX(-75%) rotateY(-25deg);opacity:0}
-.away .sw.r{transform:translateX(75%) rotateY(25deg);opacity:0}
-.zoom{position:absolute;inset:0;transform-style:preserve-3d;transform:scale(1.1);transition:transform 2s cubic-bezier(.3,0,.2,1)}
-.fold .zoom{transform:scale(1)}
-/* band shine while the ribbon is pulled */
-.shine{position:absolute;left:0;right:0;top:46.3%;height:7.9%;background:linear-gradient(90deg,transparent 0,rgba(255,255,255,.0) 35%,rgba(255,255,255,.6) 50%,rgba(255,255,255,0) 65%,transparent 100%);background-size:250% 100%;background-position:150% 0;mix-blend-mode:soft-light;opacity:0}
-.untie .shine{animation:shine 1.5s ease .3s}
-@keyframes shine{0%{opacity:1;background-position:150% 0}100%{opacity:1;background-position:-50% 0}}
-/* the bow: two halves collapse into the knot, then the knot slips away */
-.bow{position:absolute;left:14.3%;top:39.5%;width:72%;height:30.8%;filter:saturate(.62) brightness(1.05) drop-shadow(0 6px 8px rgba(90,60,30,.35))}
-.bow i{position:absolute;inset:0;background:url(img/bow.png) center/100% 100%;transform-origin:49.6% 34.7%}
+.zoom{transform:scale(1.12);will-change:transform}
+.sat,.satfull{background:url(img/satin2.jpg) center/100% 100%}
+.satfull{position:absolute;inset:0}
+.sw{visibility:hidden;will-change:transform}
+.sw.l{transform-origin:0 50%}.sw.r{transform-origin:100% 50%}
+.sw.l .sat{clip-path:polygon(0 0,50.4% 0,50.4% 50.2%,50.4% 50.2%,50.4% 50.2%,50.4% 100%,0 100%)}
+.sw.r .sat{clip-path:polygon(100% 0,49.6% 0,49.6% 50.2%,49.6% 50.2%,49.6% 50.2%,49.6% 100%,100% 100%)}
+.shine{position:absolute;left:0;right:0;top:46.3%;height:7.9%;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);background-size:300% 100%;background-position:120% 0;mix-blend-mode:soft-light;opacity:0}
+.bow{position:absolute;left:14.3%;top:39.5%;width:72%;height:30.8%;filter:saturate(.62) brightness(1.05) drop-shadow(0 6px 8px rgba(90,60,30,.35));will-change:transform}
+.bow i{position:absolute;inset:0;background:url(img/bow.png) center/100% 100%;transform-origin:49.6% 34.7%;will-change:transform,opacity}
 .bow .bl{clip-path:inset(0 50.4% 0 0)}.bow .br{clip-path:inset(0 0 0 49.6%)}
 .bow .bk{clip-path:inset(22% 43% 52% 43%)}
-.untie .bl{animation:pullL 1.7s cubic-bezier(.5,0,.4,1) forwards}
-.untie .br{animation:pullR 1.7s cubic-bezier(.5,0,.4,1) forwards}
-.untie .bk{animation:knot 1.9s ease-in forwards}
-@keyframes pullL{0%{transform:none}18%{transform:rotate(-7deg) scale(1.04,.96)}45%{transform:rotate(5deg) scale(.7,.8)}75%{transform:rotate(-2deg) scale(.32,.45);opacity:1}100%{transform:scale(.05,.12);opacity:0}}
-@keyframes pullR{0%{transform:none}18%{transform:rotate(7deg) scale(1.04,.96)}45%{transform:rotate(-5deg) scale(.7,.8)}75%{transform:rotate(2deg) scale(.32,.45);opacity:1}100%{transform:scale(.05,.12);opacity:0}}
-@keyframes knot{0%,55%{transform:none;opacity:1}80%{transform:scale(.8,1.1)}100%{transform:scale(.2);opacity:0}}
-/* envelope: three bottom panels fold outward, top flap lifts */
-.pw{position:absolute;inset:0;filter:drop-shadow(0 -3px 8px rgba(80,55,30,.35));transition:transform 1.6s cubic-bezier(.55,0,.3,1),opacity .6s ease 1.1s}
-.pc{position:absolute;inset:0;background:url(img/envelope.jpg) center/100% 100%}
+.pw{filter:drop-shadow(0 -2px 7px rgba(80,55,30,.3));will-change:transform}
+.pc{background:url(img/envelope.jpg) center/100% 100%}
 .pw.l{transform-origin:0 60%}.pw.l .pc{clip-path:polygon(0 19%,37% 43%,37% 52%,43% 57.5%,50% 57.5%,0 100%)}
 .pw.r{transform-origin:100% 60%}.pw.r .pc{clip-path:polygon(100% 20%,63% 41.8%,63% 52%,57% 57.5%,50% 57.5%,100% 100%)}
 .pw.b{transform-origin:50% 100%}.pw.b .pc{clip-path:polygon(0 100%,50% 57.5%,100% 100%)}
-.fold .pw.l{transform:rotateY(-118deg);opacity:0}
-.fold .pw.r{transform:rotateY(118deg);opacity:0}
-.fold .pw.b{transform:rotateX(-118deg);opacity:0;transition-delay:.2s,1.3s}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(70,45,20,.35),transparent 60%);opacity:0;transition:opacity .8s;pointer-events:none}
-.open .shade{opacity:1}.fold .shade{opacity:0}
-.flap{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.55,0,.25,1),opacity .6s ease .8s}
-.flap .f,.flap .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.flap .f{background:url(img/envelope.jpg) center/100% 100%;clip-path:polygon(0 0,100% 0,100% 20%,63% 41.8%,63% 52%,57% 57.5%,43% 57.5%,37% 52%,37% 43%,0 19%)}
-.flap .b{transform:rotateX(180deg);background:linear-gradient(180deg,#e6d8c2,#f6eee1 70%,#d6c3a6);clip-path:polygon(0 0,100% 0,100% 20%,50% 50%,0 19%)}
-.open .flap{transform:rotateX(165deg);opacity:0}
+.flap{transform-origin:50% 0;filter:drop-shadow(0 8px 10px rgba(80,55,30,.35));will-change:transform}
+.flap .pc,.fsh{clip-path:polygon(0 0,100% 0,100% 20%,63% 41.8%,63% 52%,57% 57.5%,43% 57.5%,37% 52%,37% 43%,0 19%)}
+.fsh{background:linear-gradient(180deg,rgba(60,40,20,0),rgba(60,40,20,.55));opacity:0}
 .seal{position:absolute;left:37%;top:41%;width:26%;height:16%;border:0;padding:0;background:none;border-radius:50%;cursor:pointer;z-index:3}
 .seal:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
 .pulse{position:absolute;left:50%;top:48.5%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,250,235,.85);animation:ring 2.2s ease-out infinite;pointer-events:none}
 @keyframes ring{0%{transform:translate(-50%,-50%) scale(.75);opacity:.9}100%{transform:translate(-50%,-50%) scale(1.35);opacity:0}}
-.open .pulse,.open .hint{opacity:0;animation:none}
-.hint{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));z-index:4;font:700 19px Amiri,serif;color:#fff;text-shadow:0 1px 10px rgba(70,45,20,.7);transition:opacity .4s}
-.press{animation:press .35s ease}
-@keyframes press{50%{transform:translate(-50%,-50%) scale(.97)}}
+.open .pulse,.open .hint{opacity:0;animation:none;transition:opacity .3s}
+.hint{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));z-index:4;font:700 19px Amiri,serif;color:#fff;text-shadow:0 1px 10px rgba(70,45,20,.7)}
 </style>
 <div id="intro" aria-label="ظرف الدعوة">
   <div class="stage" id="istage">
     <div class="lay cardbg"></div>
-    <div class="zoom">
-      <div class="sw l"><div class="sat"></div></div>
-      <div class="sw r"><div class="sat"></div></div>
-      <div class="shine"></div>
-      <div class="bow"><i class="bl"></i><i class="br"></i><i class="bk"></i></div>
+    <div class="zoom" id="zoom">
+      <div class="satfull" id="satfull"></div>
+      <div class="sw l" id="swl"><div class="sat" id="satl"></div></div>
+      <div class="sw r" id="swr"><div class="sat" id="satr"></div></div>
+      <div class="shine" id="shine"></div>
+      <div class="bow" id="bow"><i class="bl" id="bl"></i><i class="br" id="br"></i><i class="bk" id="bk"></i></div>
     </div>
-    <div class="pw l"><div class="pc"></div></div>
-    <div class="pw r"><div class="pc"></div></div>
-    <div class="pw b"><div class="pc"></div></div>
-    <div class="shade"></div>
-    <div class="flap"><div class="f"></div><div class="b"></div></div>
+    <div class="pw l" id="pwl"><div class="pc"></div></div>
+    <div class="pw r" id="pwr"><div class="pc"></div></div>
+    <div class="pw b" id="pwb"><div class="pc"></div></div>
+    <div class="flap" id="flap"><div class="pc"></div><div class="fsh" id="fsh"></div></div>
     <div class="pulse"></div>
     <button class="seal" id="seal" aria-label="افتح الدعوة"></button>
   </div>
@@ -253,22 +226,40 @@ function playMusic(){
 }
 mute.addEventListener('click',()=>{if(bgm.paused){bgm.play().catch(()=>{});mute.classList.remove('off')}else{bgm.pause();mute.classList.add('off')}});
 
-/* open sequence */
-const intro=$('#intro'),st=$('#istage');
+/* open sequence — one continuous timeline */
+const intro=$('#intro');
+const E='cubic-bezier(.45,0,.2,1)',EO='cubic-bezier(.2,.7,.2,1)',EI='cubic-bezier(.55,0,.75,.3)';
+function A(sel,kf,o){const el=typeof sel==='string'?$(sel):sel;return el.animate(kf,Object.assign({fill:'forwards',easing:E},o))}
+const P='perspective(1400px) ';
 function openIt(){
   if(intro.classList.contains('open'))return;
-  playMusic();askTilt();
-  st.classList.add('press');
-  setTimeout(()=>intro.classList.add('open'),250);
-  setTimeout(()=>intro.classList.add('fold'),1500);
-  setTimeout(()=>intro.classList.add('untie'),3500);
-  setTimeout(()=>intro.classList.add('part'),5200);
-  setTimeout(()=>intro.classList.add('away'),6600);
-  setTimeout(()=>{intro.classList.add('gone');document.body.classList.remove('lock');window.scrollTo(0,0);$('#card').classList.add('shown')},7400);
-  setTimeout(()=>intro.remove(),8000);
+  intro.classList.add('open');playMusic();askTilt();
+  /* 1. seal press + flap folds back */
+  A('#istage',[{transform:'translate(-50%,-50%) scale(1)'},{transform:'translate(-50%,-50%) scale(.985)',offset:.4},{transform:'translate(-50%,-50%) scale(1)'}],{duration:420});
+  A('#flap',[{transform:P+'rotateX(0)',opacity:1},{transform:P+'rotateX(-70deg)',opacity:1,offset:.75},{transform:P+'rotateX(-92deg)',opacity:0}],{duration:1500,delay:200});
+  A('#fsh',[{opacity:0},{opacity:1}],{duration:1200,delay:200});
+  /* 2. side and bottom panels fold out toward the viewer */
+  const fold=(id,t,d)=>A(id,[{transform:P+t+'(0)',opacity:1,filter:'drop-shadow(0 -2px 7px rgba(80,55,30,.3)) brightness(1)'},{transform:P+t+'('+d+'deg)',opacity:1,offset:.8,filter:'drop-shadow(0 6px 18px rgba(80,55,30,.4)) brightness(.8)'},{transform:P+t+'('+(d*1.15)+'deg)',opacity:0,filter:'drop-shadow(0 6px 18px rgba(80,55,30,.4)) brightness(.7)'}],{duration:1500,delay:1000+(id==='#pwb'?150:0)});
+  fold('#pwl','rotateY',-85);fold('#pwr','rotateY',85);fold('#pwb','rotateX',-85);
+  /* camera pushes in on the satin */
+  A('#zoom',[{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:2600,delay:500,easing:EO});
+  /* 3. the bow unties: loops are pulled into the knot, then the knot slips away */
+  A('#bow',[{transform:'translateY(0)'},{transform:'translateY(-1.5%)',offset:.3},{transform:'translateY(0)'}],{duration:1900,delay:3000});
+  const loop=(id,r)=>A(id,[{transform:'rotate(0) scale(1)',opacity:1,filter:'blur(0)'},{transform:`rotate(${-6*r}deg) scale(1.04,.97)`,offset:.22},{transform:`rotate(${3*r}deg) scale(.6,.74)`,offset:.55,filter:'blur(.4px)'},{transform:`rotate(${r}deg) scale(.22,.4)`,opacity:.9,offset:.82,filter:'blur(1px)'},{transform:'rotate(0) scale(.06,.14)',opacity:0,filter:'blur(2px)'}],{duration:1500,delay:3000,easing:'cubic-bezier(.5,0,.35,1)'});
+  loop('#bl',1);loop('#br',-1);
+  A('#bk',[{transform:'scale(1)',opacity:1},{transform:'scale(.85,1.05)',offset:.5},{transform:'scale(.25)',opacity:0}],{duration:750,delay:3850,easing:EI});
+  A('#shine',[{opacity:0,backgroundPosition:'120% 0'},{opacity:1,offset:.2},{opacity:1,backgroundPosition:'-20% 0',offset:.9},{opacity:0,backgroundPosition:'-20% 0'}],{duration:1600,delay:3300,easing:'ease-in-out'});
+  /* 4. the satin parts in a diamond, then swings open like two doors */
+  setTimeout(()=>{$('#swl').style.visibility=$('#swr').style.visibility='visible';$('#satfull').style.visibility='hidden'},4650);
+  A('#satl',[{clipPath:'polygon(0 0,50.4% 0,50.4% 50.2%,50.4% 50.2%,50.4% 50.2%,50.4% 100%,0 100%)'},{clipPath:'polygon(0 0,50% 0,50% 26%,25% 50.2%,50% 74%,50% 100%,0 100%)'}],{duration:1500,delay:4700});
+  A('#satr',[{clipPath:'polygon(100% 0,49.6% 0,49.6% 50.2%,49.6% 50.2%,49.6% 50.2%,49.6% 100%,100% 100%)'},{clipPath:'polygon(100% 0,50% 0,50% 26%,75% 50.2%,50% 74%,50% 100%,100% 100%)'}],{duration:1500,delay:4700});
+  const door=(id,s)=>A(id,[{transform:P+'translateX(0) rotateY(0)',filter:'drop-shadow(0 0 0 rgba(60,40,20,0))'},{transform:P+`translateX(${s*2}%) rotateY(0)`,filter:'drop-shadow(0 0 14px rgba(60,40,20,.45))',offset:.45},{transform:P+`translateX(${s*105}%) rotateY(${-s*55}deg)`,filter:'drop-shadow(0 0 22px rgba(60,40,20,.4))'}],{duration:2100,delay:4700,easing:'cubic-bezier(.55,0,.25,1)'});
+  door('#swl',-1);door('#swr',1);
+  /* 5. hand over to the page */
+  setTimeout(()=>{document.body.classList.remove('lock');window.scrollTo(0,0);$('#card').classList.add('shown');A(intro,[{opacity:1},{opacity:0}],{duration:900,easing:'ease'}).onfinish=()=>intro.remove()},6500);
 }
 $('#seal').addEventListener('click',openIt);
-intro.addEventListener('click',e=>{if(e.target!==$('#seal'))openIt()});
+intro.addEventListener('click',openIt);
 
 /* 3D tilt of the card: pointer + device motion */
 const cs=$('#cstage'),gl=$('#gloss');
