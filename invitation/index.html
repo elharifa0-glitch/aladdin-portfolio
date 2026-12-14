@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#efe4d4">
 <link rel="preload" as="image" href="img/envelope.jpg">
 <link rel="preload" as="image" href="img/satin2.jpg">
-<link rel="preload" as="image" href="img/bow.png">
+<link rel="preload" as="image" href="img/untie0.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -35,6 +35,8 @@ body.lock{overflow:hidden;height:100svh}
 .zoom{transform:scale(1.12);will-change:transform}
 .sat,.satfull{background:url(img/satin2.jpg) center/100% 100%}
 .satfull{position:absolute;inset:0}
+#uv{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;background:url(img/untie0.jpg) center/100% 100%}
+#uv.off{display:none}
 .sw{visibility:hidden;will-change:transform}
 .sw.l{transform-origin:0 50%}.sw.r{transform-origin:100% 50%}
 .sw.l .sat{clip-path:polygon(0 0,50.4% 0,50.4% 50.2%,50.4% 50.2%,50.4% 50.2%,50.4% 100%,0 100%)}
@@ -68,6 +70,7 @@ body.lock{overflow:hidden;height:100svh}
       <div class="sw r" id="swr"><div class="sat" id="satr"></div></div>
       <div class="shine" id="shine"></div>
       <div class="bow" id="bow"><i class="bl" id="bl"></i><i class="br" id="br"></i><i class="bk" id="bk"></i></div>
+      <video id="uv" muted playsinline preload="auto" poster="img/untie0.jpg" src="img/untie.mp4"></video>
     </div>
     <div class="pw l" id="pwl"><div class="pc"></div></div>
     <div class="pw r" id="pwr"><div class="pc"></div></div>
@@ -243,20 +246,33 @@ function openIt(){
   fold('#pwl','rotateY',-85);fold('#pwr','rotateY',85);fold('#pwb','rotateX',-85);
   /* camera pushes in on the satin */
   A('#zoom',[{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:2600,delay:500,easing:EO});
+  /* 3–4. the silk reveal: real video when it can play, code animation otherwise */
+  setTimeout(()=>{
+    const v=document.getElementById('uv');let done=false;
+    const fallback=()=>{if(done)return;done=true;v.classList.add('off');codeReveal(0);setTimeout(handOff,3500)};
+    if(v.classList.contains('off')||!v.readyState&&v.networkState===3){fallback();return}
+    v.addEventListener('ended',()=>{if(!done){done=true;handOff()}},{once:true});
+    v.addEventListener('error',fallback,{once:true});
+    const p=v.play();if(p)p.catch(fallback);
+    setTimeout(()=>{if(!done&&v.currentTime===0)fallback()},2500);
+  },2700);
+}
+function codeReveal(o){
   /* 3. the bow unties: loops are pulled into the knot, then the knot slips away */
-  A('#bow',[{transform:'translateY(0)'},{transform:'translateY(-1.5%)',offset:.3},{transform:'translateY(0)'}],{duration:1900,delay:3000});
-  const loop=(id,r)=>A(id,[{transform:'rotate(0) scale(1)',opacity:1,filter:'blur(0)'},{transform:`rotate(${-6*r}deg) scale(1.04,.97)`,offset:.22},{transform:`rotate(${3*r}deg) scale(.6,.74)`,offset:.55,filter:'blur(.4px)'},{transform:`rotate(${r}deg) scale(.22,.4)`,opacity:.9,offset:.82,filter:'blur(1px)'},{transform:'rotate(0) scale(.06,.14)',opacity:0,filter:'blur(2px)'}],{duration:1500,delay:3000,easing:'cubic-bezier(.5,0,.35,1)'});
+  A('#bow',[{transform:'translateY(0)'},{transform:'translateY(-1.5%)',offset:.3},{transform:'translateY(0)'}],{duration:1900,delay:3000-3000+o});
+  const loop=(id,r)=>A(id,[{transform:'rotate(0) scale(1)',opacity:1,filter:'blur(0)'},{transform:`rotate(${-6*r}deg) scale(1.04,.97)`,offset:.22},{transform:`rotate(${3*r}deg) scale(.6,.74)`,offset:.55,filter:'blur(.4px)'},{transform:`rotate(${r}deg) scale(.22,.4)`,opacity:.9,offset:.82,filter:'blur(1px)'},{transform:'rotate(0) scale(.06,.14)',opacity:0,filter:'blur(2px)'}],{duration:1500,delay:3000-3000+o,easing:'cubic-bezier(.5,0,.35,1)'});
   loop('#bl',1);loop('#br',-1);
-  A('#bk',[{transform:'scale(1)',opacity:1},{transform:'scale(.85,1.05)',offset:.5},{transform:'scale(.25)',opacity:0}],{duration:750,delay:3850,easing:EI});
-  A('#shine',[{opacity:0,backgroundPosition:'120% 0'},{opacity:1,offset:.2},{opacity:1,backgroundPosition:'-20% 0',offset:.9},{opacity:0,backgroundPosition:'-20% 0'}],{duration:1600,delay:3300,easing:'ease-in-out'});
+  A('#bk',[{transform:'scale(1)',opacity:1},{transform:'scale(.85,1.05)',offset:.5},{transform:'scale(.25)',opacity:0}],{duration:750,delay:3850-3000+o,easing:EI});
+  A('#shine',[{opacity:0,backgroundPosition:'120% 0'},{opacity:1,offset:.2},{opacity:1,backgroundPosition:'-20% 0',offset:.9},{opacity:0,backgroundPosition:'-20% 0'}],{duration:1600,delay:3300-3000+o,easing:'ease-in-out'});
   /* 4. the satin parts in a diamond, then swings open like two doors */
-  setTimeout(()=>{$('#swl').style.visibility=$('#swr').style.visibility='visible';$('#satfull').style.visibility='hidden'},4650);
-  A('#satl',[{clipPath:'polygon(0 0,50.4% 0,50.4% 50.2%,50.4% 50.2%,50.4% 50.2%,50.4% 100%,0 100%)'},{clipPath:'polygon(0 0,50% 0,50% 26%,25% 50.2%,50% 74%,50% 100%,0 100%)'}],{duration:1500,delay:4700});
-  A('#satr',[{clipPath:'polygon(100% 0,49.6% 0,49.6% 50.2%,49.6% 50.2%,49.6% 50.2%,49.6% 100%,100% 100%)'},{clipPath:'polygon(100% 0,50% 0,50% 26%,75% 50.2%,50% 74%,50% 100%,100% 100%)'}],{duration:1500,delay:4700});
-  const door=(id,s)=>A(id,[{transform:P+'translateX(0) rotateY(0)',filter:'drop-shadow(0 0 0 rgba(60,40,20,0))'},{transform:P+`translateX(${s*2}%) rotateY(0)`,filter:'drop-shadow(0 0 14px rgba(60,40,20,.45))',offset:.45},{transform:P+`translateX(${s*105}%) rotateY(${-s*55}deg)`,filter:'drop-shadow(0 0 22px rgba(60,40,20,.4))'}],{duration:2100,delay:4700,easing:'cubic-bezier(.55,0,.25,1)'});
+  setTimeout(()=>{$('#swl').style.visibility=$('#swr').style.visibility='visible';$('#satfull').style.visibility='hidden'},4650-3000+o);
+  A('#satl',[{clipPath:'polygon(0 0,50.4% 0,50.4% 50.2%,50.4% 50.2%,50.4% 50.2%,50.4% 100%,0 100%)'},{clipPath:'polygon(0 0,50% 0,50% 26%,25% 50.2%,50% 74%,50% 100%,0 100%)'}],{duration:1500,delay:4700-3000+o});
+  A('#satr',[{clipPath:'polygon(100% 0,49.6% 0,49.6% 50.2%,49.6% 50.2%,49.6% 50.2%,49.6% 100%,100% 100%)'},{clipPath:'polygon(100% 0,50% 0,50% 26%,75% 50.2%,50% 74%,50% 100%,100% 100%)'}],{duration:1500,delay:4700-3000+o});
+  const door=(id,s)=>A(id,[{transform:P+'translateX(0) rotateY(0)',filter:'drop-shadow(0 0 0 rgba(60,40,20,0))'},{transform:P+`translateX(${s*2}%) rotateY(0)`,filter:'drop-shadow(0 0 14px rgba(60,40,20,.45))',offset:.45},{transform:P+`translateX(${s*105}%) rotateY(${-s*55}deg)`,filter:'drop-shadow(0 0 22px rgba(60,40,20,.4))'}],{duration:2100,delay:4700-3000+o,easing:'cubic-bezier(.55,0,.25,1)'});
   door('#swl',-1);door('#swr',1);
-  /* 5. hand over to the page */
-  setTimeout(()=>{document.body.classList.remove('lock');window.scrollTo(0,0);$('#card').classList.add('shown');A(intro,[{opacity:1},{opacity:0}],{duration:900,easing:'ease'}).onfinish=()=>intro.remove()},6500);
+}
+function handOff(){
+  document.body.classList.remove('lock');window.scrollTo(0,0);$('#card').classList.add('shown');A(intro,[{opacity:1},{opacity:0}],{duration:900,easing:'ease'}).onfinish=()=>intro.remove();
 }
 $('#seal').addEventListener('click',openIt);
 intro.addEventListener('click',openIt);
