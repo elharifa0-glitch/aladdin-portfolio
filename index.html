@@ -283,7 +283,11 @@ html[dir="rtl"] .chip{padding:7px 8px 7px 16px}
 @media(max-width:430px){.grid{grid-template-columns:1fr 1fr;gap:10px}.reel{padding:10px}.reel .views{font-size:22px}}
 
 /* services spotlight (10) */
-.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:1px}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:1px}
+.svc.proc{grid-template-columns:repeat(4,1fr)}
+.svc .win{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--tungsten)}
+@media (max-width:900px){.svc.proc{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.svc,.svc.proc{grid-template-columns:1fr}}
 .svc>div{position:relative;background:var(--ink);box-shadow:0 0 0 1px var(--line);padding:34px 30px;min-height:220px;display:flex;flex-direction:column;gap:12px;overflow:hidden;--x:50%;--y:50%}
 .svc>div::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(280px circle at var(--x) var(--y),rgba(233,168,76,.16),transparent 70%);opacity:0;transition:opacity .35s}
 .svc>div:hover::before{opacity:1}
@@ -356,9 +360,9 @@ dialog::backdrop{background:rgba(5,5,6,.9);backdrop-filter:blur(6px)}
   <div class="wrap nav">
     <a href="#top" class="brand"><span class="dot" aria-hidden="true"></span>ALADDIN</a>
     <nav aria-label="Main"><ul>
+      <li><a href="#services" data-t="navSvc"></a></li>
       <li><a href="#work" data-t="navWork"></a></li>
       <li><a href="#experience" data-t="navExp"></a></li>
-      <li><a href="#services" data-t="navSvc"></a></li>
       <li><a href="#contact" data-t="navContact"></a></li>
     </ul></nav>
     <div class="nav-r">
@@ -384,16 +388,12 @@ dialog::backdrop{background:rgba(5,5,6,.9);backdrop-filter:blur(6px)}
       </div>
       <div class="letterbox after">
         <div class="hero-stat"><b data-count>10M+</b><span data-t="hs1"></span></div>
+        <div class="hero-stat"><b data-count>27K</b><span data-t="hs3"></span></div>
         <div class="hero-stat"><b data-count>11</b><span data-t="hs2"></span></div>
-        <div class="hero-stat"><b data-count>560K+</b><span data-t="hs3"></span></div>
       </div>
     </div>
   </section>
 
-  <div class="reelbar" aria-label="Reels">
-    <div class="mq"><div class="mq-t" id="reelRow1" style="--dur:60s"></div></div>
-    <div class="mq"><div class="mq-t rev" id="reelRow2" style="--dur:66s"></div></div>
-  </div>
 
   <div class="partners">
     <p class="mono label" data-t="partnersLabel"></p>
@@ -401,15 +401,41 @@ dialog::backdrop{background:rgba(5,5,6,.9);backdrop-filter:blur(6px)}
     <div class="mq"><div class="mq-t rev" id="logoRow2" style="--dur:52s"></div></div>
   </div>
 
+
+
+
+
+
+
+  <section id="services" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <span class="mono tc">01 / SERVICES</span>
+        <h2 data-t="svcTitle"></h2>
+        <p data-t="svcSub"></p>
+      </div>
+      <div class="svc" id="svc"></div>
+    </div>
+  </section>
   <section id="work">
     <div class="wrap">
       <div class="head">
-        <span class="mono tc">01 / CASE STUDIES</span>
+        <span class="mono tc">02 / RESULTS</span>
         <h2 data-t="casesTitle"></h2>
         <p data-t="casesSub"></p>
       </div>
 
       <div class="cases">
+      <article class="case" data-bg="7702832627035770133">
+        <div class="case-info">
+          <div class="case-logos"><img src="assets/lazeez.jpg" alt="Lazeez El Sham"></div>
+          <span class="mono" data-t="c4Tag"></span>
+          <h3 data-t="c4Title"></h3>
+          <p data-t="c4Text"></p>
+          <div class="big-num"><b data-count>4.7M</b><span class="mono" data-t="views11"></span></div>
+        </div>
+        <div class="case-reels" data-reels="lazeez-top"></div>
+      </article>
       <article class="case" data-bg="7590024074282142992">
         <div class="case-info">
           <div class="case-logos"><img src="assets/2xko.jpg" alt="2XKO"></div>
@@ -423,16 +449,6 @@ dialog::backdrop{background:rgba(5,5,6,.9);backdrop-filter:blur(6px)}
         <div class="case-reels" data-reels="2xko"></div>
       </article>
 
-      <article class="case" data-bg="7702832627035770133">
-        <div class="case-info">
-          <div class="case-logos"><img src="assets/lazeez.jpg" alt="Lazeez El Sham"></div>
-          <span class="mono" data-t="c4Tag"></span>
-          <h3 data-t="c4Title"></h3>
-          <p data-t="c4Text"></p>
-          <div class="big-num"><b data-count>4.7M</b><span class="mono" data-t="views11"></span></div>
-        </div>
-        <div class="case-reels" data-reels="lazeez-top"></div>
-      </article>
 
       <article class="case" data-bg="7634651636220054792">
         <div class="case-info">
@@ -461,33 +477,19 @@ dialog::backdrop{background:rgba(5,5,6,.9);backdrop-filter:blur(6px)}
       </div>
     </div>
   </section>
-
-  <section id="stats" style="padding-top:0">
-    <div class="wrap">
-      <div class="stats">
-        <div><b data-count>10M+</b><span data-t="st1"></span></div>
-        <div><b data-count>60</b><span data-t="st2"></span></div>
-        <div><b data-count>320K</b><span data-t="st3"></span></div>
-        <div><b data-count>11</b><span data-t="st4"></span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="experience" style="padding-top:0">
+  <section id="process" style="padding-top:0">
     <div class="wrap">
       <div class="head">
-        <span class="mono tc">02 / EXPERIENCE</span>
-        <h2 data-t="expTitle"></h2>
-        <p data-t="expSub"></p>
+        <span class="mono tc">03 / HOW IT WORKS</span>
+        <h2 data-t="procTitle"></h2>
       </div>
-      <div class="exp" id="exp"></div>
+      <div class="svc proc" id="proc"></div>
     </div>
   </section>
-
   <section id="gallery" style="padding-top:0">
     <div class="wrap">
       <div class="head">
-        <span class="mono tc">03 / ALL WORK</span>
+        <span class="mono tc">04 / WATCH THE WORK</span>
         <h2 data-t="galTitle"></h2>
         <p data-t="galSub"></p>
       </div>
@@ -495,27 +497,22 @@ dialog::backdrop{background:rgba(5,5,6,.9);backdrop-filter:blur(6px)}
       <div class="grid" id="grid"></div>
     </div>
   </section>
-
-  <section id="services" style="padding-top:0">
+  <section id="experience" style="padding-top:0">
     <div class="wrap">
       <div class="head">
-        <span class="mono tc">04 / SERVICES</span>
-        <h2 data-t="svcTitle"></h2>
+        <span class="mono tc">05 / EXPERIENCE</span>
+        <h2 data-t="expTitle"></h2>
+        <p data-t="expSub"></p>
       </div>
-      <div class="svc" id="svc"></div>
+      <div class="exp" id="exp"></div>
+      <div class="head" style="margin:72px 0 0"><h3 data-t="toolsTitle" style="font-size:clamp(28px,4vw,44px)"></h3></div>
     </div>
+    <div class="mq" style="margin-top:56px"><div class="mq-t" id="toolsRow" style="--dur:30s"></div></div>
   </section>
-
-  <section id="tools" style="padding-top:0">
-    <div class="wrap">
-      <div class="head">
-        <span class="mono tc">05 / TOOLKIT</span>
-        <h2 data-t="toolsTitle"></h2>
-      </div>
-    </div>
-    <div class="mq"><div class="mq-t" id="toolsRow" style="--dur:30s"></div></div>
-  </section>
-
+  <div class="reelbar" aria-label="Reels">
+    <div class="mq"><div class="mq-t" id="reelRow1" style="--dur:60s"></div></div>
+    <div class="mq"><div class="mq-t rev" id="reelRow2" style="--dur:66s"></div></div>
+  </div>
   <section id="contact" class="contact">
     <div class="wrap" style="position:relative">
       <span class="mono tc">06 / CONTACT</span><br>
@@ -549,15 +546,15 @@ window.scrollTo(0,0);
 addEventListener('load',()=>window.scrollTo(0,0));
 const T={
 en:{
- navWork:"Work",navExp:"Experience",navSvc:"Services",navContact:"Contact",navCta:"WhatsApp me",
+ navWork:"Results",navExp:"Experience",navSvc:"Services",navContact:"Contact",navCta:"WhatsApp me",
  heroLoc:"Cairo, Egypt",heroName:"Aladdin<br>Hossam",
  heroRole:"Content Producer & Social Media Manager",
- heroLead:"I make short videos for brands in Egypt and run their pages. I write, shoot and edit most of it myself.",
- ctaWork:"Watch the work",ctaWa:"Let's talk",
- hs1:"views on videos I made",hs2:"brands and events",hs3:"followers on pages I've run",
+ heroLead:"I make short videos that get brands watched, and I run their pages. Script, filming, editing and posting, all from one person.",
+ ctaWork:"See the results",ctaWa:"Let's talk",
+ hs1:"views on videos I made",hs2:"brands and events",hs3:"followers on a restaurant page I grew from 9.5K",
  partnersLabel:"Brands I've made content for",
- casesTitle:'Work people <em class="s">actually</em> watched',
- casesSub:"Four projects where the content was on me. The view counts are public on every video.",
+ casesTitle:'Results for <em class="s">brands</em>',
+ casesSub:"What I did for each brand and what it brought them. The view counts are public on every video.",
  c1Tag:"2XKO · University tour",c1Title:"2XKO on campus",
  c1Text:"I went around Egyptian universities and asked students what they thought of 2XKO, Riot's fighting game. The videos ran as TikTok ads and passed 3.7 million views.",
  views5:"views · 3 interviews + 2 recap cuts",
@@ -577,8 +574,9 @@ en:{
  followers:"followers",visit:"Visit page",watch:"Watch",agency:"In collaboration with FWZ",current:"Current",
  galTitle:'Watch it <em class="s">yourself</em>',galSub:"Tap a video and it plays right here.",
  all:"All",play:"Play",views:"views",openOn:"Open on",
- svcTitle:'What I <em class="s">do</em>',
- svc:[["Social media management","I plan the month, post on time and answer comments and messages."],["Ideas & scripts","I write every video as a script first, and it starts with the hook."],["Filming","I shoot on a phone or a camera, depending on the job."],["Video editing","Fast-paced reels with captions you can read with the sound off."],["AI design","Posts and ads made with AI tools, fixed by hand before they go out."],["Event coverage","A promo before the event, coverage during it, a recap after."]],
+ svcTitle:'What I can <em class="s">do for you</em>',svcSub:"Pick one or take the whole package. Every service comes with a result I've already delivered.",
+ svc:[["Social media management", "I run your page month by month: content plan, posting, captions, and replies to comments and messages.", "Grew a restaurant page from 9.5K to 27K followers"], ["Short-form video production", "Idea, script, filming and editing in one place. Reels built to hold attention in the first 2 seconds.", "A 3M-view reel with no ad spend"], ["Campaigns & event coverage", "A promo before, coverage during and a recap after, plus event photography.", "2XKO campus campaign: 3.76M views"], ["AI design", "Posts, ads and thumbnails made with AI tools and finished by hand before they go out.", "Weekly designs for CompuArt, Nerve HQ and Lazeez El Sham"]],
+ procTitle:'How we <em class="s">work together</em>',proc:[["Send me your page", "On WhatsApp. No forms."], ["Get video ideas, free", "I look at your page and reply with ideas made for your brand."], ["Agree on a monthly plan", "Videos, designs and posting, with a clear price."], ["I make it, you approve it", "You see every piece before it goes out, plus a report each month."]],
  toolsTitle:'What I <em class="s">use</em>',newAi:"Any new AI tool that saves time",
  cTitle:'Got a brand? <em class="s">Show me</em>',
  cText:"Send me your page on WhatsApp. I'll look at it and reply with video ideas for it.",
@@ -586,15 +584,15 @@ en:{
  foot:"Aladdin Hossam · Content producer in Cairo"
 },
 ar:{
- navWork:"الشغل",navExp:"الخبرة",navSvc:"الخدمات",navContact:"تواصل",navCta:"كلمني واتساب",
+ navWork:"النتايج",navExp:"الخبرة",navSvc:"الخدمات",navContact:"تواصل",navCta:"كلمني واتساب",
  heroLoc:"القاهرة، مصر",heroName:"علاء الدين<br>حسام",
  heroRole:"صانع محتوى ومسؤول سوشيال ميديا",
- heroLead:"بعمل فيديوهات قصيرة لبراندات في مصر وبمسك صفحاتهم. أغلب الشغل بكتبه وبصوّره وبمنتجه بنفسي.",
- ctaWork:"اتفرّج على الشغل",ctaWa:"كلّمني",
- hs1:"مشاهدة على فيديوهات عملتها",hs2:"براند وإيفنت",hs3:"متابع على صفحات مسكتها",
+ heroLead:"بعمل فيديوهات قصيرة بتخلّي البراندات تتشاف، وبمسك صفحاتهم. سكريبت وتصوير ومونتاج ونشر، كله من شخص واحد.",
+ ctaWork:"شوف النتايج",ctaWa:"كلّمني",
+ hs1:"مشاهدة على فيديوهات عملتها",hs2:"براند وإيفنت",hs3:"متابع على صفحة مطعم كبّرتها من 9.5 ألف",
  partnersLabel:"براندات اشتغلت معاها",
- casesTitle:'شغل <em class="s">اتشاف</em> بجد',
- casesSub:"أربع مشاريع كان المحتوى فيها عليّا. أرقام المشاهدات ظاهرة على كل فيديو.",
+ casesTitle:'نتايج <em class="s">للبراندات</em>',
+ casesSub:"عملت إيه لكل براند، وجابله إيه. أرقام المشاهدات ظاهرة على كل فيديو.",
  c1Tag:"2XKO · جولة الجامعات",c1Title:"2XKO في الجامعات",
  c1Text:"لفّيت على جامعات مصر وسألت الطلبة رأيهم في 2XKO، لعبة القتال بتاعة Riot. الفيديوهات اتعرضت إعلانات على تيك توك وعدّت 3.7 مليون مشاهدة.",
  views5:"مشاهدة · 3 إنترفيوهات و2 فيديو تغطية",
@@ -614,8 +612,9 @@ ar:{
  followers:"متابع",visit:"الصفحة",watch:"اتفرّج",agency:"بالتعاون مع FWZ",current:"حاليًا",
  galTitle:'اتفرّج <em class="s">بنفسك</em>',galSub:"دوس على أي فيديو هيشتغل هنا على طول.",
  all:"الكل",play:"تشغيل",views:"مشاهدة",openOn:"افتح على",
- svcTitle:'بعمل <em class="s">إيه</em>',
- svc:[["إدارة السوشيال ميديا","بخطّط الشهر، وبنزّل في ميعاده، وبرد على الكومنتات والرسايل."],["أفكار وسكريبتات","كل فيديو بكتبه سكريبت الأول، وبيبدأ بالهوك."],["تصوير","بصوّر موبايل أو كاميرا، على حسب الشغلانة."],["مونتاج","ريلز إيقاعها سريع، وكابشن يتقري حتى لو الصوت مقفول."],["تصميم بالـ AI","بوستات وإعلانات بأدوات الـ AI، وبظبطها بإيدي قبل ما تنزل."],["تغطية إيفنتات","برومو قبل الإيفنت، تغطية وهو شغال، وملخص بعده."]],
+ svcTitle:'أقدر <em class="s">أعملك إيه</em>',svcSub:"اختار خدمة واحدة أو الباكدج كلها. كل خدمة معاها نتيجة حققتها قبل كده.",
+ svc:[["إدارة السوشيال ميديا", "بمسك صفحتك شهر بشهر: خطة محتوى، نشر، كابشنز، ورد على الكومنتات والرسايل.", "كبّرت صفحة مطعم من 9.5 ألف لـ 27 ألف متابع"], ["إنتاج فيديوهات قصيرة", "الفكرة والسكريبت والتصوير والمونتاج في مكان واحد. ريلز معمولة تشد في أول ثانيتين.", "ريل جاب 3 مليون مشاهدة من غير إعلانات"], ["حملات وتغطية إيفنتات", "برومو قبل، تغطية وهو شغال، وملخص بعده، ومعاهم تصوير فوتوغرافي.", "حملة 2XKO في الجامعات: 3.76 مليون مشاهدة"], ["تصميم بالـ AI", "بوستات وإعلانات وثامبنيلز بأدوات الـ AI، وبظبطها بإيدي قبل ما تنزل.", "تصميمات أسبوعية لـ CompuArt وNerve HQ ولذيذ الشام"]],
+ procTitle:'إزاي <em class="s">هنشتغل سوا</em>',proc:[["ابعتلي صفحتك", "على الواتساب، من غير فورم."], ["خد أفكار فيديوهات ببلاش", "ببص على صفحتك وببعتلك أفكار معمولة لبراندك."], ["نتفق على خطة شهرية", "فيديوهات وتصميمات ونشر، بسعر واضح."], ["أنا أعمل، وإنت توافق", "بتشوف كل حاجة قبل ما تنزل، ومعاها تقرير كل شهر."]],
  toolsTitle:'بشتغل <em class="s">بإيه</em>',newAi:"أي أداة AI جديدة توفّر وقت",
  cTitle:'عندك براند؟ <em class="s">ورّيني</em>',
  cText:"ابعتلي صفحتك على واتساب. هبص عليها وأرد عليك بأفكار فيديوهات ليها.",
@@ -771,11 +770,12 @@ function render(){
   $("#exp").innerHTML=JOBS.map(j=>`<article class="job${j.wide?" wide-logo":""}" id="job-${j.logo}">
     <img src="assets/${j.logo}.jpg" alt="${j.name.en}" loading="lazy">
     <div><h3>${j.name[lang]}</h3><div class="role">${j.role[lang]}</div><ul>${j.pts[lang].map(p=>`<li>${p}</li>`).join("")}</ul>
-      <div class="tags">${j.tags.map(x=>`<span class="pill">${x}</span>`).join("")}</div>${j.agency?`<p class="agency">${t.agency}</p>`:""}${j.photos?j.photos.map(g=>`${g.l?`<p class="shots-l mono">${g.l[lang]}</p>`:""}<div class="shots">${Array.from({length:g.n},(_,i)=>`<a href="assets/${g.d}/${i+1}.jpg" target="_blank" rel="noopener"><img src="assets/${g.d}/${i+1}s.jpg" alt="${j.name.en} photo ${i+1}" loading="lazy"></a>`).join("")}</div>`).join(""):""}</div>
+      <div class="tags">${j.tags.map(x=>`<span class="pill">${x}</span>`).join("")}</div>${j.agency?`<p class="agency">${t.agency}</p>`:""}${j.photos?j.photos.map(g=>`${g.l?`<p class="shots-l mono">${g.l[lang]}</p>`:""}<div class="shots">${Array.from({length:Math.min(g.n,3)},(_,i)=>`<a href="assets/${g.d}/${i+1}.jpg" target="_blank" rel="noopener"><img src="assets/${g.d}/${i+1}s.jpg" alt="${j.name.en} photo ${i+1}" loading="lazy"></a>`).join("")}</div>`).join(""):""}</div>
     <div class="side">${j.now?`<span class="pill now">● ${t.current}</span>`:""}${j.f?`<div class="followers"><b class="tc">${j.f}</b><span>${j.m?t.views:t.followers}</span></div>`:""}${j.vid!=null?`<button class="link" type="button" data-play="${j.vid}">▶ ${t.watch}</button>`:j.url?`<a class="link" href="${j.url}" target="_blank" rel="noopener">${t.visit} ↗</a>`:""}</div>
   </article>`).join("");
   renderFilters();renderGrid(false);
-  $("#svc").innerHTML=t.svc.map((s,i)=>`<div><span class="mono tc">${String(i+1).padStart(2,"0")}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+  $("#svc").innerHTML=t.svc.map((s,i)=>`<div><span class="mono tc">${String(i+1).padStart(2,"0")}</span><h3>${s[0]}</h3><p>${s[1]}</p>${s[2]?`<p class="win">${s[2]}</p>`:""}</div>`).join("");
+  $("#proc").innerHTML=t.proc.map((s,i)=>`<div><span class="mono tc">STEP ${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
   $("#toolsRow").innerHTML=dup(TOOLS.map(x=>typeof x==="string"?`<span class="tool"><i></i>${x}</span>`:`<span class="tool"><i></i>${x.n}<small class="tc" style="font-family:var(--mono);font-size:12px;color:var(--mute);margin-inline-start:4px">· ${x.d[lang]}</small></span>`).join("")+`<span class="tool ai"><i></i>${t.newAi}</span>`);
   markReveal();
 }
