@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aladdin Hossam | Videos that grow pages</title>
-<meta name="description" content="Aladdin Hossam: content producer and video editor in Cairo. Cinematic content for professionals, founders and brands.">
-<meta property="og:title" content="Aladdin Hossam | Videos that grow pages">
-<meta property="og:description" content="Content producer and video editor in Cairo. One page: 8.5K to 30K followers in 4 months. 10M+ views across brands.">
+<title>Aladdin Hossam | You run your business. I run your page.</title>
+<meta name="description" content="Aladdin Hossam writes, films, edits and posts your videos, and replies to your messages. For business owners, professionals and brands. Cairo, Egypt.">
+<meta property="og:title" content="Aladdin Hossam | You run your business. I run your page.">
+<meta property="og:description" content="I write your videos, film them, edit them and post them. One restaurant page went from 8,500 to 30,000 followers in 4 months.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aladdin-hossam.vercel.app/">
-<meta property="og:image" content="https://aladdin-hossam.vercel.app/assets/og-v3.jpg">
+<meta property="og:image" content="https://aladdin-hossam.vercel.app/assets/og-v4.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -153,7 +153,7 @@ html[dir="rtl"] .hero-photo::after{background:
 .rec .dot{width:7px;height:7px}
 .rec #tc{color:var(--mute);font-variant-numeric:tabular-nums}
 .hero h1{font-size:clamp(62px,11.6vw,164px);line-height:.88;margin-bottom:22px}
-html[lang="ar"] .hero h1{line-height:1.2;font-size:clamp(42px,7.4vw,104px)}
+html[lang="ar"] .hero h1{line-height:1.36;font-size:clamp(42px,7.4vw,104px)}
 /* word-by-word title (2) */
 .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.04em}
 .hero h1 .w>span{display:inline-block}
@@ -443,6 +443,30 @@ html[lang="en"] .row h3{font-stretch:80%}
   .svc.proc{grid-template-columns:1fr}.svc.proc>div{padding:20px 0;box-shadow:0 1px 0 var(--line)}
 }
 
+/* v4: who, what, how, proof */
+html[lang="en"] .hero h1{font-size:clamp(50px,6.5vw,98px);line-height:.92}
+html[lang="ar"] .hero h1 .w{padding-bottom:.28em;margin-bottom:-.28em}
+html[lang="ar"] h2,html[lang="ar"] h3{line-height:1.4;padding-bottom:.08em}
+.about .head h2{font-size:clamp(38px,4.2vw,62px)}
+.hero .role{max-width:42ch;line-height:1.4;font-size:clamp(19px,1.9vw,25px)}
+.hero .proof{border-inline-start:2px solid var(--tungsten);padding-inline-start:16px;max-width:40ch;color:var(--paper)}
+.letterbox{justify-content:flex-start;column-gap:clamp(48px,8vw,120px);margin-top:44px}
+.about{display:grid;grid-template-columns:1fr 1.5fr;gap:24px clamp(32px,6vw,96px);align-items:start}
+.about .head{margin-bottom:0}
+.bio{font-size:clamp(20px,2.1vw,28px);line-height:1.55;color:#D8D1C5;max-width:34em}
+.bio b{color:var(--paper);font-weight:600}
+.svc.three{grid-template-columns:repeat(3,1fr)}
+.svc.three .ask{margin-top:auto}
+.facts{display:grid;gap:0;margin:0 0 16px}
+.facts>div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--tungsten);line-height:1.6}
+.facts dd{margin:0;color:#D8D1C5;line-height:1.6;font-size:16px}
+.gstats{grid-template-columns:repeat(3,1fr)}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:24px 64px;border-top:1px solid var(--line);padding-top:28px}
+.mini p{margin-top:8px;color:#C9C2B6;font-size:15px;line-height:1.7}
+@media(max-width:900px){.about{grid-template-columns:1fr}.svc.three{grid-template-columns:1fr}.mini{grid-template-columns:1fr}}
+@media(max-width:760px){.gstats{grid-template-columns:repeat(3,auto);gap:14px}.gstats b{font-size:26px}.facts>div{grid-template-columns:1fr;gap:2px}}
+
 /* reduced motion (14) */
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -461,9 +485,10 @@ html[lang="en"] .row h3{font-stretch:80%}
   <div class="wrap nav">
     <a href="#top" class="brand"><span class="dot" aria-hidden="true"></span>ALADDIN HOSSAM</a>
     <nav aria-label="Main"><ul>
+      <li><a href="#about" data-t="navMe"></a></li>
       <li><a href="#services" data-t="navSvc"></a></li>
+      <li><a href="#process" data-t="navHow"></a></li>
       <li><a href="#work" data-t="navWork"></a></li>
-      <li><a href="#experience" data-t="navExp"></a></li>
       <li><a href="#contact" data-t="navContact"></a></li>
     </ul></nav>
     <div class="nav-r">
@@ -482,15 +507,13 @@ html[lang="en"] .row h3{font-stretch:80%}
       <div class="hero-meta after" style="--ad:.5s"><span class="mono tc rec"><span class="dot" aria-hidden="true"></span>REC <span id="tc">00:00:00:00</span></span><span class="mono" data-t="heroLoc"></span></div>
       <h1 id="heroTitle"></h1>
       <p class="role after" data-t="heroRole"></p>
-      <p class="rotl after mono"><span data-t="rotPre"></span><span class="rot" id="rot"></span></p>
-      <p class="lead after" data-t="heroLead"></p>
+      <p class="lead proof after" data-t="heroLead"></p>
       <div class="cta after">
-        <a class="btn gold" href="#growth" data-t="ctaWork"></a>
+        <a class="btn gold" href="#work" data-t="ctaWork"></a>
         <a class="btn line wa" href="https://wa.me/201273122625" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg><span data-t="ctaWa"></span></a>
       </div>
       <div class="letterbox after">
         <div class="hero-stat"><b data-count>10.3M+</b><span data-t="hs1"></span></div>
-        <div class="hero-stat"><b data-count>60</b><span data-t="hs3"></span></div>
         <div class="hero-stat"><b data-count>11</b><span data-t="hs2"></span></div>
       </div>
     </div>
@@ -503,113 +526,84 @@ html[lang="en"] .row h3{font-stretch:80%}
     <div class="mq"><div class="mq-t rev" id="logoRow2" style="--dur:52s"></div></div>
   </div>
 
-  <section id="growth">
+  <section id="about">
+    <div class="wrap about">
+      <div class="head">
+        <span class="mono tc">01 / WHO I AM</span>
+        <h2 data-t="abTitle"></h2>
+      </div>
+      <p class="bio rv" data-t="abText"></p>
+    </div>
+  </section>
+  <section id="services" class="tight">
     <div class="wrap">
       <div class="head">
-        <span class="mono tc">01 / PAGE GROWTH</span>
-        <h2 data-t="growTitle"></h2>
-        <p data-t="growSub"></p>
+        <span class="mono tc">02 / WHAT I DO</span>
+        <h2 data-t="svcTitle"></h2>
+        <p data-t="svcSub"></p>
       </div>
+      <div class="svc three" id="svc"></div>
+    </div>
+  </section>
+  <section id="process" class="tight">
+    <div class="wrap">
+      <div class="head">
+        <span class="mono tc">03 / HOW WE WORK</span>
+        <h2 data-t="procTitle"></h2>
+      </div>
+      <div class="svc proc" id="proc"></div>
+    </div>
+  </section>
+  <section id="work" class="tight">
+    <div class="wrap">
+      <div class="head">
+        <span class="mono tc">04 / CASE STUDIES</span>
+        <h2 data-t="casesTitle"></h2>
+        <p data-t="casesSub"></p>
+      </div>
+      <div class="cases">
       <article class="case grow" data-bg="7702832627035770133">
         <div class="case-info">
           <div class="case-logos"><img src="assets/lazeez.jpg" alt="Lazeez El Sham"></div>
           <span class="mono" data-t="growTag"></span>
           <div class="gmeter"><div class="g-from"><b class="tc">8.5K</b><span data-t="gFrom"></span></div><div class="g-bar"><i></i></div><div class="g-to"><b data-count>30K</b><span data-t="gTo"></span></div></div>
-          <ul class="gdo" data-list="growDo"></ul>
+          <dl class="facts"><div><dt data-t="fBefore"></dt><dd data-t="gB"></dd></div><div><dt data-t="fIdea"></dt><dd data-t="gI"></dd></div><div><dt data-t="fPart"></dt><dd data-t="gP"></dd></div></dl>
         </div>
         <div class="case-reels" data-reels="lazeez-top"></div>
           <div class="gstats">
             <div><b data-count>3.2M</b><span data-t="gs1"></span></div>
             <div><b data-count>56.1K</b><span data-t="gs2"></span></div>
             <div><b data-count>5M</b><span data-t="gs3"></span></div>
-            <div><b data-count>+253%</b><span data-t="gs4"></span></div>
           </div>
-      </article>
-    </div>
-  </section>
-  <section id="services" class="tight">
-    <div class="wrap">
-      <div class="head">
-        <span class="mono tc">02 / SERVICES</span>
-        <h2 data-t="svcTitle"></h2>
-        <p data-t="svcSub"></p>
-      </div>
-      <div class="svc" id="svc"></div>
-    </div>
-  </section>
-  <section id="experts" class="tight">
-    <div class="wrap">
-      <div class="head">
-        <span class="mono tc">03 / FOR PROFESSIONALS</span>
-        <h2 data-t="talkTitle"></h2>
-        <p data-t="talkSub"></p>
-      </div>
-      <div class="talk" data-reels="talk"></div>
-    </div>
-  </section>
-  <section id="work" class="tight">
-    <div class="wrap">
-      <div class="head">
-        <span class="mono tc">04 / CAMPAIGNS</span>
-        <h2 data-t="casesTitle"></h2>
-        <p data-t="casesSub"></p>
-      </div>
-
-      <div class="cases">
-      <article class="case" data-bg="7590024074282142992">
+      </article>      <article class="case" data-bg="7590024074282142992">
         <div class="case-info">
           <div class="case-logos"><img src="assets/2xko.jpg" alt="2XKO"></div>
           <span class="mono" data-t="c1Tag"></span>
           <h3 data-t="c1Title"></h3>
-          <p data-t="c1Text"></p>
+          <dl class="facts"><div><dt data-t="fBefore"></dt><dd data-t="c1B"></dd></div><div><dt data-t="fIdea"></dt><dd data-t="c1I"></dd></div><div><dt data-t="fPart"></dt><dd data-t="c1P"></dd></div></dl>
           <p class="agency" data-t="agency"></p>
           <div class="big-num"><b data-count>3.76M</b><span class="mono" data-t="views5"></span></div>
         </div>
         <div class="case-reels" data-reels="2xko"></div>
       </article>
-
-
       <article class="case" data-bg="7634651636220054792">
         <div class="case-info">
           <div class="case-logos"><img src="assets/qabda.jpg" alt="Qabda"></div>
           <span class="mono" data-t="c2Tag"></span>
           <h3 data-t="c2Title"></h3>
-          <p data-t="c2Text"></p>
+          <dl class="facts"><div><dt data-t="fBefore"></dt><dd data-t="c2B"></dd></div><div><dt data-t="fIdea"></dt><dd data-t="c2I"></dd></div><div><dt data-t="fPart"></dt><dd data-t="c2P"></dd></div></dl>
           <p class="agency" data-t="agency"></p>
           <div class="big-num"><b data-count>1.23M</b><span class="mono" data-t="views27"></span></div>
         </div>
         <div class="case-reels" data-reels="qabda-top"></div>
       </article>
-
-      <article class="case" data-bg="7584501612803001620">
-        <div class="case-info">
-          <div class="case-logos"><img src="assets/infinix.jpg" alt="Infinix"></div>
-          <span class="mono" data-t="c3Tag"></span>
-          <h3 data-t="c3Title"></h3>
-          <p data-t="c3Text"></p>
-          <p class="agency" data-t="agency"></p>
-          <div class="big-num"><b data-count>353K</b><span class="mono" data-t="views3"></span></div>
-        </div>
-        <div class="case-reels two" data-reels="infinix"></div>
-      </article>
       </div>
-    </div>
-  </section>
-  <section id="onset" class="tight">
-    <div class="wrap">
-      <div class="head">
-        <span class="mono tc">05 / PHOTOGRAPHY</span>
-        <h2 data-t="setTitle"></h2>
-        <p data-t="setSub"></p>
-      </div>
-      <div class="mosaic" id="mosaic"></div>
-      <p class="agency" data-t="agency"></p>
     </div>
   </section>
   <section id="gallery" class="tight">
     <div class="wrap">
       <div class="head">
-        <span class="mono tc">06 / MORE WORK</span>
+        <span class="mono tc">05 / MORE VIDEOS</span>
         <h2 data-t="galTitle"></h2>
         <p data-t="galSub"></p>
       </div>
@@ -618,29 +612,26 @@ html[lang="en"] .row h3{font-stretch:80%}
       <div class="more"><button class="btn line" id="moreBtn" type="button"></button></div>
     </div>
   </section>
-  <section id="experience" class="tight">
+  <section id="onset" class="tight">
     <div class="wrap">
       <div class="head">
-        <span class="mono tc">07 / EXPERIENCE</span>
-        <h2 data-t="expTitle"></h2>
-        <p data-t="expSub"></p>
+        <span class="mono tc">06 / PHOTOGRAPHY</span>
+        <h2 data-t="setTitle"></h2>
+        <p data-t="setSub"></p>
       </div>
-      <div class="rows" id="exp"></div>
-      <div class="tools"><span class="mono" data-t="toolsTitle"></span><div id="toolsRow"></div></div>
+      <div class="mosaic" id="mosaic"></div>
+      <p class="agency" data-t="agency"></p>
     </div>
   </section>
-  <section id="process" class="tight">
-    <div class="wrap">
-      <div class="head">
-        <span class="mono tc">08 / HOW IT WORKS</span>
-        <h2 data-t="procTitle"></h2>
-      </div>
-      <div class="svc proc" id="proc"></div>
+  <section id="experience" class="tight">
+    <div class="wrap mini">
+      <div><span class="mono" data-t="expTitle"></span><p data-t="expText"></p></div>
+      <div><span class="mono" data-t="toolsTitle"></span><p id="toolsRow"></p></div>
     </div>
   </section>
   <section id="contact" class="contact">
     <div class="wrap" style="position:relative">
-      <span class="mono tc">09 / CONTACT</span><br>
+      <span class="mono tc">07 / CONTACT</span><br>
       <div class="cframe" id="cframe"><i></i><i></i><i></i><i></i><h2 data-t="cTitle"></h2></div>
       <p data-t="cText"></p>
       <div class="cta"><a class="btn gold wa" href="https://wa.me/201273122625" target="_blank" rel="noopener" data-t="cBtn"></a><a class="btn line" href="https://www.linkedin.com/in/aladdin-hossam/" target="_blank" rel="noopener">LinkedIn</a></div>
@@ -672,96 +663,116 @@ window.scrollTo(0,0);
 addEventListener('load',()=>window.scrollTo(0,0));
 const T={
 en:{
- talkTitle:"Experts <em class='s'>on camera</em>",talkSub:"You know your field. I turn it into short videos people finish. These were made for CompuArt.",
+ expText:"CompuArt and Nerve HQ, 2026 to now · El Turkey Group, 2026 · Gamers Lounge (now FWZ), 2025 to 2026 · MPL MENA, event photographer",
+ c2P:"I co-wrote, filmed and edited the sketches. On the day, I filmed game explainers and player interviews.",
+ c2I:"A comedy series before the event, so people heard about it while laughing.",
+ c2B:"Egypt's biggest fighting-games event had tickets to sell.",
+ c1P:"I went to the campuses and interviewed the students on camera.",
+ c1I:"Let students say what they think of it, in their own words. The videos ran as TikTok ads.",
+ c1B:"2XKO, Riot's fighting game, was touring Egyptian universities.",
+ gP:"Everything: ideas, scripts, filming, editing, designs, posting and replies.",
+ gI:"Comedy, because it's what people share and tag their friends in: they see themselves in it. More people on the page means more people see the next offer.",
+ gB:"The page posted offers and designs only. Not a single video.",
+ fPart:"My part",
+ fIdea:"The idea",
+ fBefore:"Before",
+ abText:"I wrote, filmed and edited <b>125 videos</b> for CompuArt and Nerve HQ, and worked on the <b>2XKO and Infinix</b> campaigns at Egyptian universities. You talk to me from the first idea until the video goes live.",
+ abTitle:"One person, <em class='s'>start to finish</em>",
+ navHow:"How we work",
+ navMe:"Who I am",
+ 
  setTitle:"On <em class='s'>set</em>",setSub:"Studios, live streams and stages. Tap a photo to see it full size.",
  ask:"Ask about this",showAll:"Show all {n} videos",showLess:"Show less",
- waMsg:"Hi Aladdin, I saw your portfolio and I'd like to talk about content for my work.",waSvc:"Hi Aladdin, I saw your portfolio. I'm interested in: ",
- navWork:"Results",navExp:"Experience",navSvc:"Services",navContact:"Contact",navCta:"WhatsApp me",
- heroLoc:"Cairo, Egypt",heroName:"Videos that<br>grow pages",
- heroRole:"<b>Aladdin Hossam</b> · Content producer & video editor",rotPre:"Made for",rotWords:["lawyers","doctors","founders","brands","events"],
- heroLead:"I write it, light it, film it and edit it. Then I run the page: posting, replies and messages.",
- ctaWork:"See the results",ctaWa:"Let's talk",
- hs1:"views on videos I made",hs2:"brands and events",hs3:"videos with public view counts",
+ waMsg:"Hi Aladdin, I saw your portfolio. My work is: \nI want to reach: ",waSvc:"Hi Aladdin, I saw your portfolio. I'm interested in: ",
+ navWork:"Case studies",navSvc:"What I do",navContact:"Contact",navCta:"WhatsApp me",
+ heroLoc:"Cairo, Egypt",heroName:"You run<br>your business.<br>I run<br>your page.",
+ heroRole:"<b>I'm Aladdin Hossam.</b> I write your videos, film them, edit them and post them. Then I reply to the people who message you.",
+ heroLead:"I took over a restaurant page with 8,500 followers. Four months later, it has 30,000.",
+ ctaWork:"See how I did it",ctaWa:"Let's talk",
+ hs1:"views on videos I made",hs2:"brands and events",
  partnersLabel:"Brands I've made content for",
- casesTitle:"Campaigns that <em class='s'>got watched</em>",
- casesSub:"What each brand needed, what I made, and the views it got.",
+ casesTitle:"Three jobs, <em class='s'>and what happened</em>",
+ casesSub:"Where it started, the idea, and the numbers after.",
  c1Tag:"2XKO · University tour",c1Title:"2XKO on campus",
- c1Text:"I went around Egyptian universities and asked students what they thought of 2XKO, Riot's fighting game. The videos ran as TikTok ads and passed 3.7 million views.",
+ 
  views5:"views · 3 interviews + 2 recap cuts",
- growTitle:"One page, <em class='s'>4 months</em>",growSub:"A restaurant page I run on my own, from the first idea to the last reply.",growTag:"Lazeez El Sham · Restaurant, Cairo",gFrom:"followers at the start",gTo:"followers today",growDo:["Ideas & scripts","Filming","Editing","Designs","Posting","Replies to comments & messages"],gs1:"views on one reel",gs2:"likes on that reel",gs3:"views across 12 videos",gs4:"follower growth",
+ growTag:"Lazeez El Sham · Restaurant, Cairo",gFrom:"followers in August",gTo:"followers now",gs1:"views on one reel",gs2:"likes on that reel",gs3:"views across 12 videos",
  c2Tag:"Qabda · Fighting-games event",c2Title:"Qabda",
- c2Text:"Qabda is Egypt's biggest fighting-games event, held at One Golden Square. Before it, we ran a comedy sketch series to sell tickets. I co-wrote it, shot it and edited it. On the day, I filmed game explainers and player interviews.",
+ 
  views27:"views · 27 videos",
- c3Tag:"Infinix · University activation",c3Title:"Infinix Note 50s",
- c3Text:"Infinix took the Note 50s to university events. I filmed on the ground and cut short recaps. The top one reached 351K views.",
- views3:"views · 3 coverage videos",
- expTitle:'Where I\'ve <em class="s">worked</em>',expSub:"Teams and pages I've made content for.",
- followers:"followers",visit:"Visit page",watch:"Watch",agency:"In collaboration with FWZ",current:"Current",
- galTitle:"More <em class='s'>videos</em>",galSub:"Pick a type. Every video plays right here.",
+ 
+ 
+ 
+ expTitle:"Where I've worked",
+ visit:"Visit page",agency:"In collaboration with FWZ",
+ galTitle:"More <em class='s'>videos</em>",galSub:"Talking to camera, comedy, events. Every video plays right here.",
  all:"All",play:"Play",views:"views",openOn:"Open on",
- svcTitle:'What I can <em class="s">do for you</em>',svcSub:"Pick one, or take the whole package.",
- svc:[["Content for professionals", "Talking-head videos for lawyers, doctors and founders. I write the script with you, light the set, film and edit.", "You get: a monthly series that builds trust and brings in clients"], ["Cinematic video production", "Brand films, promos and reels with color grading, sound design and motion graphics.", "You get: one film or a monthly batch"], ["Campaigns & event coverage", "A promo before, coverage during and a recap after, plus event photography.", "You get: promo, live coverage, recap and photos"], ["Social media management", "Content plan, posting, design, and replies to comments and messages.", "You get: a monthly plan, reels, designs and a monthly report"]],
- procTitle:'How we <em class="s">work together</em>',proc:[["We talk", "A short WhatsApp chat about your work and who you want to reach."], ["You get ideas", "I send video ideas made for you before you pay anything."], ["Agree on a monthly plan", "Videos, designs and posting, with a clear price."], ["I make it, you approve it", "You see every piece before it goes out, plus a report each month."]],
- toolsTitle:"Tools",newAi:"Any new AI tool that saves time",
- cTitle:"Your page is <em class='s'>next</em>",
- cText:"Send me your page on WhatsApp. I'll reply with video ideas made for it, free.",
- cBtn:"Send it on WhatsApp",
+ svcTitle:"What I can <em class='s'>take off your hands</em>",svcSub:"Find the line that sounds like you.",
+ svc:[["I run your whole page", "You have a page and no time for it. I plan the month, make the videos and designs, post them, and answer comments and messages.", "For restaurants, shops and brands"], ["I put you on camera", "You bring what you know. I write the script with you, set the light, film you and edit it, so people get to know you before they call.", "For lawyers, doctors and business owners"], ["I cover your campaign or event", "Videos that bring people in before it, filming and photos on the day, and a recap after.", "For brands and event organizers"]],
+ procTitle:"How we <em class='s'>start</em>",proc:[["Send me two lines", "What you do, and who you want to reach."], ["We talk for 15 minutes", "I'll tell you what I'd start with. If I can't help you, I'll tell you that too."], ["You get a written plan", "How many videos, when we film, and a price based on your work."], ["I do the work", "You approve every video before it goes up."]],
+ toolsTitle:"Tools",
+ cTitle:"Let's talk about <em class='s'>your page</em>",
+ cText:"Two lines on WhatsApp are enough. I read and answer them myself.",
+ cBtn:"Message me on WhatsApp",
  foot:"Aladdin Hossam · Content producer in Cairo"
 },
 ar:{
- talkTitle:"خبراء <em class='s'>قدام الكاميرا</em>",talkSub:"إنت فاهم في مجالك، وأنا بحوّل ده لفيديوهات قصيرة الناس تكمّلها. دي معمولة لـ CompuArt.",
+ expText:"CompuArt وNerve HQ، من 2026 لدلوقتي · التركي جروب، 2026 · Gamers Lounge (دلوقتي FWZ)، من 2025 لـ 2026 · MPL MENA، مصوّر الإيفنت",
+ c2P:"شاركت في كتابة الاسكتشات وصوّرتها ومنتجتها. ويوم الإيفنت صوّرت شرح للألعاب وإنترفيوهات مع اللاعيبة.",
+ c2I:"سلسلة اسكتشات كوميدي قبل الإيفنت، الناس تعرف عنه وهي بتضحك.",
+ c2B:"أكبر إيفنت ألعاب قتال في مصر، وعنده تذاكر عايزة تتباع.",
+ c1P:"نزلت الجامعات وعملت الإنترفيوهات مع الطلبة قدام الكاميرا.",
+ c1I:"نسيب الطلبة يقولوا رأيهم فيها بكلامهم. والفيديوهات اتعرضت إعلانات على تيك توك.",
+ c1B:"2XKO، لعبة القتال بتاعة Riot، كانت بتلف على جامعات مصر.",
+ gP:"كل حاجة: الأفكار والسكريبتات والتصوير والمونتاج والتصميمات والنشر والردود.",
+ gI:"كوميدي، لأنه أكتر حاجة الناس بتشيّرها وبتعمل فيها منشن لصحابها، عشان بتشوف نفسها فيها. وكل ما الصفحة تكبر، العرض اللي بعده يوصل لناس أكتر.",
+ gB:"الصفحة كانت بتنزّل عروض وتصميمات بس. ولا فيديو واحد.",
+ fPart:"دوري",
+ fIdea:"الفكرة",
+ fBefore:"قبل",
+ abText:"كتبت وصوّرت ومنتجت <b>125 فيديو</b> لـ CompuArt وNerve HQ، واشتغلت على حملات <b>2XKO وInfinix</b> في الجامعات. هتتكلم معايا أنا من أول فكرة لحد ما الفيديو ينزل.",
+ abTitle:"شخص واحد <em class='s'>من الأول للآخر</em>",
+ navHow:"نشتغل إزاي",
+ navMe:"أنا مين",
+ 
  setTitle:"من <em class='s'>اللوكيشن</em>",setSub:"استوديوهات ولايف ستريم ومسارح. دوس على أي صورة تشوفها كبيرة.",
  ask:"اسأل عن الخدمة دي",showAll:"شوف الـ {n} فيديو كلهم",showLess:"اعرض أقل",
- waMsg:"أهلًا يا علاء، شفت البورتفوليو بتاعك وعايز أتكلم معاك عن محتوى لشغلي.",waSvc:"أهلًا يا علاء، شفت البورتفوليو بتاعك ومهتم بـ: ",
- navWork:"النتايج",navExp:"الخبرة",navSvc:"الخدمات",navContact:"تواصل",navCta:"كلمني واتساب",
- heroLoc:"القاهرة، مصر",heroName:"فيديوهات<br>بتكبّر الصفحات",
- heroRole:"<b>علاء الدين حسام</b> · صانع محتوى ومونتير فيديو",rotPre:"معمول لـ",rotWords:["المحامين","الدكاترة","أصحاب البيزنس","البراندات","الإيفنتات"],
- heroLead:"بكتب وبظبط الإضاءة وبصوّر وبمنتج. وبعدها بمسك الصفحة: نشر ورد على الكومنتات والرسايل.",
- ctaWork:"شوف النتايج",ctaWa:"كلّمني",
- hs1:"مشاهدة على فيديوهات عملتها",hs2:"براند وإيفنت",hs3:"فيديو أرقام مشاهداته ظاهرة للكل",
+ waMsg:"أهلًا يا علاء، شفت البورتفوليو بتاعك. شغلي: \nوعايز أوصل لـ: ",waSvc:"أهلًا يا علاء، شفت البورتفوليو بتاعك ومهتم بـ: ",
+ navWork:"كيس ستاديز",navSvc:"بعمل إيه",navContact:"تواصل",navCta:"كلمني واتساب",
+ heroLoc:"القاهرة، مصر",heroName:"خليك في شغلك،<br>وصفحتك عليّا.",
+ heroRole:"<b>أنا علاء الدين حسام.</b> بكتب فيديوهاتك وبصوّرها وبمنتجها وبنشرها، وبرد على الناس اللي بتكلمك.",
+ heroLead:"مسكت صفحة مطعم عليها 8,500 متابع. بعد 4 شهور بقوا 30,000.",
+ ctaWork:"شوف عملتها إزاي",ctaWa:"كلّمني",
+ hs1:"مشاهدة على فيديوهات عملتها",hs2:"براند وإيفنت",
  partnersLabel:"براندات اشتغلت معاها",
- casesTitle:"حملات <em class='s'>اتشافت</em>",
- casesSub:"كل براند كان محتاج إيه، وعملت إيه، وجاب كام مشاهدة.",
+ casesTitle:"3 شغلانات، <em class='s'>وحصل إيه</em>",
+ casesSub:"كان الوضع إيه، والفكرة كانت إيه، والأرقام بعدها.",
  c1Tag:"2XKO · جولة الجامعات",c1Title:"2XKO في الجامعات",
- c1Text:"لفّيت على جامعات مصر وسألت الطلبة رأيهم في 2XKO، لعبة القتال بتاعة Riot. الفيديوهات اتعرضت إعلانات على تيك توك وعدّت 3.7 مليون مشاهدة.",
+ 
  views5:"مشاهدة · 3 إنترفيوهات و2 فيديو تغطية",
- growTitle:"صفحة واحدة، <em class='s'>4 شهور</em>",growSub:"صفحة مطعم ماسكها لوحدي، من أول فكرة لحد آخر رد.",growTag:"لذيذ الشام · مطعم، القاهرة",gFrom:"متابع في البداية",gTo:"متابع النهارده",growDo:["أفكار وسكريبتات","تصوير","مونتاج","تصميمات","نشر","رد على الكومنتات والرسايل"],gs1:"مشاهدة على ريل واحد",gs2:"لايك على الريل ده",gs3:"مشاهدة على 12 فيديو",gs4:"زيادة في المتابعين",
+ growTag:"لذيذ الشام · مطعم، القاهرة",gFrom:"متابع في أغسطس",gTo:"متابع دلوقتي",gs1:"مشاهدة على ريل واحد",gs2:"لايك على الريل ده",gs3:"مشاهدة على 12 فيديو",
  c2Tag:"قبضة · إيفنت ألعاب القتال",c2Title:"قبضة",
- c2Text:"قبضة أكبر إيفنت ألعاب قتال في مصر، واتعمل في One Golden Square. قبل الإيفنت عملنا سلسلة اسكتشات كوميدي تبيع التذاكر، شاركت في كتابتها وصوّرتها ومنتجتها. ويوم الإيفنت صوّرت شرح للألعاب وإنترفيوهات مع اللاعيبة.",
+ 
  views27:"مشاهدة · 27 فيديو",
- c3Tag:"Infinix · فعاليات الجامعات",c3Title:"Infinix Note 50s",
- c3Text:"Infinix نزلت بالـ Note 50s فعاليات في الجامعات. صوّرت على الأرض وعملت فيديوهات ملخص قصيرة. أعلى واحد وصل 351 ألف مشاهدة.",
- views3:"مشاهدة · 3 فيديوهات تغطية",
- expTitle:'اشتغلت <em class="s">فين</em>',expSub:"شركات وصفحات عملتلها محتوى.",
- followers:"متابع",visit:"الصفحة",watch:"اتفرّج",agency:"بالتعاون مع FWZ",current:"حاليًا",
- galTitle:"فيديوهات <em class='s'>تانية</em>",galSub:"اختار النوع. أي فيديو بيشتغل هنا على طول.",
+ 
+ 
+ 
+ expTitle:"اشتغلت فين",
+ visit:"الصفحة",agency:"بالتعاون مع FWZ",
+ galTitle:"فيديوهات <em class='s'>تانية</em>",galSub:"كلام للكاميرا وكوميدي وإيفنتات. أي فيديو بيشتغل هنا على طول.",
  all:"الكل",play:"تشغيل",views:"مشاهدة",openOn:"افتح على",
- svcTitle:'أقدر <em class="s">أعملك إيه</em>',svcSub:"اختار خدمة واحدة أو الباكدج كلها.",
- svc:[["محتوى للمحترفين", "فيديوهات للمحامين والدكاترة وأصحاب البيزنس. بكتب السكريبت معاك، وبظبط الإضاءة، وبصوّر وبمنتج.", "هتاخد: سلسلة شهرية تبني ثقة وتجيبلك عملاء"], ["إنتاج فيديو سينمائي", "أفلام للبراند، وبروموهات، وريلز بتلوين وساوند ديزاين وموشن جرافيك.", "هتاخد: فيلم واحد أو باكدج شهرية"], ["حملات وتغطية إيفنتات", "برومو قبل، تغطية وهو شغال، وملخص بعده، ومعاهم تصوير فوتوغرافي.", "هتاخد: برومو، تغطية لايف، ملخص، وصور"], ["إدارة السوشيال ميديا", "خطة محتوى، نشر، تصميم، ورد على الكومنتات والرسايل.", "هتاخد: خطة شهرية، ريلز، تصميمات، وتقرير كل شهر"]],
- procTitle:'إزاي <em class="s">هنشتغل سوا</em>',proc:[["نتكلم", "كلام سريع على واتساب عن شغلك وعايز توصل لمين."], ["تاخد أفكار", "ببعتلك أفكار فيديوهات معمولة ليك قبل ما تدفع أي حاجة."], ["نتفق على خطة شهرية", "فيديوهات وتصميمات ونشر، بسعر واضح."], ["أنا أعمل، وإنت توافق", "بتشوف كل حاجة قبل ما تنزل، ومعاها تقرير كل شهر."]],
- toolsTitle:"الأدوات",newAi:"أي أداة AI جديدة توفّر وقت",
- cTitle:"الدور على <em class='s'>صفحتك</em>",
- cText:"ابعتلي صفحتك على واتساب، وهرد عليك بأفكار فيديوهات معمولة ليها، ببلاش.",
- cBtn:"ابعتها على واتساب",
+ svcTitle:"أشيل عنك <em class='s'>إيه؟</em>",svcSub:"شوف أنهي واحدة شبه حالتك.",
+ svc:[["أمسك صفحتك كلها", "عندك صفحة ومش فاضي لها. بخطط الشهر، وبعمل الفيديوهات والتصميمات، وبنشر، وبرد على الكومنتات والرسايل.", "للمطاعم والمحلات والبراندات"], ["أطلّعك قدام الكاميرا", "إنت عليك المعلومة. وأنا بكتب معاك السكريبت وبظبط الإضاءة وبصوّرك وبمنتج، عشان الناس تعرفك قبل ما تكلمك.", "للمحامين والدكاترة وأصحاب البيزنس"], ["أغطّي حملتك أو الإيفنت", "فيديوهات تجيب الناس قبله، وتصوير فيديو وفوتوغرافيا في يومه، وملخص بعده.", "للبراندات ومنظمين الإيفنتات"]],
+ procTitle:"نبدأ <em class='s'>إزاي؟</em>",proc:[["ابعتلي سطرين", "شغلك إيه، وعايز توصل لمين."], ["نتكلم ربع ساعة", "هقولك هبدأ بإيه. ولو مش هقدر أفيدك هقولك برضه."], ["تستلم خطة مكتوبة", "كام فيديو، وهنصوّر إمتى، والسعر على حسب شغلك."], ["أنا أنفّذ", "ومفيش فيديو بينزل غير بموافقتك."]],
+ toolsTitle:"الأدوات",
+ cTitle:"نتكلم عن <em class='s'>صفحتك؟</em>",
+ cText:"سطرين على واتساب كفاية. أنا اللي بقراهم وبرد عليهم.",
+ cBtn:"كلّمني على واتساب",
  foot:"علاء الدين حسام · صانع محتوى من القاهرة"
 }};
 
-const JOBS=[
- {logo:"compuart",now:1,name:"CompuArt",d:{en:"Jul 2026 – now",ar:"يوليو 2026 – دلوقتي"},url:"https://www.facebook.com/compuart.eg",
-  r:{en:"Scripts, filming and editing for shoppers (B2C) and companies (B2B). 125 videos.",ar:"سكريبتات وتصوير ومونتاج للأفراد والشركات. 125 فيديو."}},
- {logo:"nervehq",wide:1,now:1,name:"Nerve HQ",d:{en:"Jul 2026 – now",ar:"يوليو 2026 – دلوقتي"},url:"https://www.linkedin.com/company/nervehq",
-  r:{en:"A LinkedIn video series for people who run companies.",ar:"سلسلة فيديوهات على لينكدإن للناس اللي بتدير شركات."}},
- {logo:"lazeez",now:1,name:{en:"Lazeez El Sham",ar:"لذيذ الشام"},d:{en:"Aug 2026 – now",ar:"أغسطس 2026 – دلوقتي"},url:"https://www.facebook.com/lazizelsham",
-  r:{en:"The whole page: 12 reels and 12 designs a month.",ar:"الصفحة كلها: 12 ريل و12 تصميم في الشهر."}},
- {logo:"elturkey",name:{en:"El Turkey Group",ar:"التركي جروب"},d:{en:"May – Jun 2026",ar:"مايو – يونيو 2026"},url:"https://www.facebook.com/El.Turkey.Group.Official",
-  r:{en:"Product videos and promo designs for coffee machines.",ar:"فيديوهات منتجات وتصميمات عروض لماكينات القهوة."}},
- {logo:"gl",name:{en:"Gamers Lounge (now FWZ)",ar:"Gamers Lounge (دلوقتي FWZ)"},d:{en:"Feb 2025 – Feb 2026",ar:"فبراير 2025 – فبراير 2026"},url:"https://www.facebook.com/glesportsme",
-  r:{en:"Page content, campaigns and event coverage for pages with 320K and 158K followers.",ar:"محتوى وحملات وتغطية إيفنتات لصفحات عليها 320 ألف و158 ألف متابع."}},
- {logo:"mpl",name:"MPL MENA",d:{en:"Event",ar:"إيفنت"},url:null,
-  r:{en:"Event photographer at the Mobile Legends tournament.",ar:"مصوّر فوتوغرافي في بطولة موبايل ليجندز."}}
-];
 const SHOTS=[["redbull/3","xl","Red Bull M.E.O."],["ess/bts/2","md","Esports Summit"],["ess/fc/1","","Esports Summit"],["redbull/5","","Red Bull M.E.O."],["connecta/1","","Connecta Play"],["redbull/4","lg","Red Bull M.E.O."],["ess/bts/1","lg","Esports Summit"]];
-const JUMP={lazeez:"growth","2xko":"work",qabda:"work",infinix:"work",redbull:"onset",connecta:"onset",ess:"onset",fwz:"job-gl"};
+const JUMP={lazeez:"work","2xko":"work",qabda:"work",infinix:"gallery",redbull:"onset",connecta:"onset",ess:"onset",compuart:"gallery",nervehq:"gallery",elturkey:"experience",gl:"experience",fwz:"experience",mpl:"experience"};
 
 const TT=id=>({p:"tiktok",th:id,src:`https://www.tiktok.com/embed/v2/${id}`,url:`https://www.tiktok.com/@fwz_esports/video/${id}`});
 const IG=c=>({p:"instagram",tall:1,th:c,src:`https://www.instagram.com/reel/${c}/embed`,url:`https://www.instagram.com/reel/${c}/`});
@@ -807,7 +818,7 @@ const WORK=[
  ...[["7526570401485881344","ERP & AI"],["7525482532868521984","Business automation"],["7523670992246976512","Decision making"],["7522946229237088256","C-level leadership"],["7520756350897774592","Software & growth"],["7520032666377830400","AI agents & hiring"],["7518220315320066049","Team onboarding"],["7517494716297441280","AI agents in operations"],["7515682868812132353","Delegation"]].map(([a,n])=>({g:"nerve",logo:"nervehq",v:null,t:{en:n,ar:n},...LI(a)}))
 ];
 const GROUPS={all:null,sketch:{en:"Comedy sketches",ar:"اسكتشات كوميدي"},talk:{en:"Talking to camera",ar:"كلام للكاميرا"},event:{en:"Events",ar:"إيفنتات"},series:{en:"LinkedIn series",ar:"سلسلة لينكدإن"}};
-const KIND={lazeez:"sketch",b2c:"talk",b2b:"talk",qabda:"event",nerve:"series"};
+const KIND={lazeez:"sketch",b2c:"talk",b2b:"talk",qabda:"event",nerve:"series",infinix:"event"};
 const LOGOS=["gl","fwz","qabda","redbull","2xko","infinix","mpl","connecta","ess","compuart","nervehq","elturkey","lazeez"];
 const LNAME={gl:"Gamers Lounge",fwz:"FWZ",qabda:{en:"Qabda",ar:"قبضة"},redbull:"Red Bull","2xko":"2XKO",infinix:"Infinix",mpl:"MPL MENA",connecta:"Connecta Play",ess:"ESS 25",compuart:"CompuArt",nervehq:"Nerve HQ",elturkey:{en:"El Turkey Group",ar:"التركي جروب"},lazeez:{en:"Lazeez El Sham",ar:"لذيذ الشام"}};
 const TOOLS=["Premiere Pro","Photoshop","ChatGPT","Claude","ElevenLabs","Canva",{n:"Jira",d:{en:"1 year",ar:"سنة"}},{n:"Odoo",d:{en:"4 months",ar:"4 شهور"}}];
@@ -838,7 +849,7 @@ const dup=(html)=>html+html.replace(/<(a|button) /g,'<$1 tabindex="-1" aria-hidd
 /* hero title split (2) */
 function heroTitle(){
   const lines=T[lang].heroName.split("<br>").map(l=>l.trim().split(/\s+/));
-  const total=lines.flat().length,accFrom=lines[0].length;
+  const total=lines.flat().length,accFrom=lines.slice(0,lines.length/2).flat().length;
   let i=0;
   $("#heroTitle").innerHTML=lines.map(ws=>ws.map(w=>{const k=i++;return `<span class="w"><span class="${k>=accFrom?"acc":""}" style="--i:${k}">${w}</span></span>`}).join(" ")).join("<br>");
   const base=(total*90+INTRO+450)/1000;
@@ -849,35 +860,32 @@ function heroTitle(){
 function render(){
   const t=T[lang],html=document.documentElement;
   html.lang=lang;html.dir=lang==="ar"?"rtl":"ltr";
-  document.title=lang==="ar"?"علاء الدين حسام | فيديوهات بتكبّر الصفحات":"Aladdin Hossam | Videos that grow pages";
+  document.title=lang==="ar"?"علاء الدين حسام | خليك في شغلك، وصفحتك عليّا":"Aladdin Hossam | You run your business. I run your page.";
   $("#langBtn").textContent=lang==="ar"?"EN":"عربي";
   $$("[data-t]").forEach(el=>{const v=t[el.dataset.t];if(typeof v==="string"){const sp=el.querySelector("span[data-t]");if(!sp)el.innerHTML=v}});
   heroTitle();
   $$("[data-list]").forEach(el=>{el.innerHTML=t[el.dataset.list].map((s,i)=>`<li style="--d:${(i*.12).toFixed(2)}s"><span class="tc">${String(i+1).padStart(2,"0")}</span>${s}</li>`).join("")});
-  const pick={"lazeez-top":[WORK.find(w=>w.th==="fb1892136261928924"),WORK.find(w=>w.th==="7702832627035770133"),WORK.find(w=>w.th==="fb1627232165425836")],"2xko":WORK.filter(w=>w.g==="2xko"),"qabda-top":WORK.filter(w=>w.g==="qabda").slice(0,3),"infinix":[WORK.find(w=>w.g==="infinix")],talk:TALK.map(c=>WORK.find(w=>w.th===c))};
+  const pick={"lazeez-top":[WORK.find(w=>w.th==="fb1892136261928924"),WORK.find(w=>w.th==="7702832627035770133"),WORK.find(w=>w.th==="fb1627232165425836")],"2xko":WORK.filter(w=>w.g==="2xko"),"qabda-top":WORK.filter(w=>w.g==="qabda").slice(0,3),};
   $$("[data-reels]").forEach(el=>{el.innerHTML=pick[el.dataset.reels].map(w=>reelHTML(w,WORK.indexOf(w))).join("")});
   // logos (7)
-  const lg=list=>list.map(l=>`<a class="logo${l==="nervehq"?" wide":""}${l==="redbull"?" contain":""}" href="#job-${l}" data-jump="${l}"><span class="lt"><img src="assets/${l}.jpg" alt="" loading="lazy"></span><bdi>${nm(LNAME[l])}</bdi></a>`).join("");
+  const lg=list=>list.map(l=>`<a class="logo${l==="nervehq"?" wide":""}${l==="redbull"?" contain":""}" href="#${JUMP[l]}" data-jump="${l}"><span class="lt"><img src="assets/${l}.jpg" alt="" loading="lazy"></span><bdi>${nm(LNAME[l])}</bdi></a>`).join("");
   $("#logoRow1").innerHTML=dup(lg(LOGOS.slice(0,6)));
   $("#logoRow2").innerHTML=dup(lg(LOGOS.slice(6).concat(LOGOS.slice(0,1))));
   // jobs
-  $("#exp").innerHTML=JOBS.map(j=>`<article class="row${j.wide?" wide-logo":""}" id="job-${j.logo}">
-    <img src="assets/${j.logo}.jpg" alt="" loading="lazy"><h3>${nm(j.name)}</h3><p>${j.r[lang]}</p><span class="when${j.now?" now":""}"><bdi>${j.d[lang]}</bdi></span>${j.url?`<a class="link" href="${j.url}" target="_blank" rel="noopener" aria-label="${t.visit}: ${nm(j.name)}">${t.visit} ↗</a>`:"<span></span>"}
-  </article>`).join("");
-  $("#mosaic").innerHTML=SHOTS.map((x,i)=>`<button class="ph ${x[1]}" type="button" data-ph="${i}" aria-label="${x[2]}"><img src="assets/${x[0]}${x[1]==="xl"?"":"m"}.jpg" alt="${x[2]}" loading="lazy"><span>${x[2]}</span></button>`).join("");
+  $("#mosaic").innerHTML=SHOTS.map((x,i)=>`<button class="ph ${x[1]}" type="button" data-ph="${i}" aria-label="${x[2]}"><img src="assets/${x[0]}${x[1]==="xl"?"":"m"}.jpg" alt="${x[2]}" loading="lazy"><span dir="ltr">${x[2]}</span></button>`).join("");
   $$("a.wa,#fwa").forEach(a=>{a.href=WA+encodeURIComponent(t.waMsg)});
   renderFilters();renderGrid(false);
   $("#svc").innerHTML=t.svc.map((s,i)=>`<div><span class="mono tc">${String(i+1).padStart(2,"0")}</span><h3>${s[0]}</h3><p>${s[1]}</p>${s[2]?`<p class="win">${s[2]}</p>`:""}<a class="ask" href="${WA+encodeURIComponent(t.waSvc+s[0])}" target="_blank" rel="noopener">${t.ask}</a></div>`).join("");
-  $("#proc").innerHTML=t.proc.map((s,i)=>`<div><span class="mono tc">STEP ${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
-  $("#toolsRow").innerHTML=TOOLS.map(x=>`<span class="tool">${nm(typeof x==="string"?x:x.n)}</span>`).join("");
+  $("#proc").innerHTML=t.proc.map((s,i)=>`<div><span class="mono tc">${String(i+1).padStart(2,"0")}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+  $("#toolsRow").textContent=TOOLS.map(x=>nm(typeof x==="string"?x:x.n)).join(" · ");
   markReveal();
 }
-const TALK=["Dd9geEMFNk_","DffdX0kj3Aj","DfnLpn4jdig","DfnLsftAXRM"];
+const TALK=["Dd9geEMFNk_","DffdX0kj3Aj","DfnLpn4jdig","DfnLsftAXRM"]; /* strongest talking-head videos go first */
 /* videos already shown above, plus cross-posts of the same video */
-const SHOWN=new Set([...TALK,"7590024074282142992","7584805008894610708","7581866171146784008","7634651636220054792","7635663145482079505","7635669343023435025","7584501612803001620","fb1892136261928924","7702832627035770133","fb1627232165425836","fb1084867821033044","7686086845595274503","7674953908250365201"]);
+const SHOWN=new Set(["7590024074282142992","7584805008894610708","7581866171146784008","7634651636220054792","7635663145482079505","7635669343023435025","fb1892136261928924","7702832627035770133","fb1627232165425836","fb1084867821033044","7686086845595274503","7674953908250365201"]);
 /* mix the types so the first row shows range */
 const MORE=(()=>{const b={};WORK.forEach((w,i)=>{if(!SHOWN.has(w.th))(b[KIND[w.g]]=b[KIND[w.g]]||[]).push(i)});
-  const out=[],a=[b.sketch||[],b.talk||[],b.event||[]];while(a.some(x=>x.length))a.forEach(x=>{if(x.length)out.push(x.shift())});return out.concat(b.series||[])})();
+  const out=[],a=[(b.talk||[]).sort((x,y)=>TALK.includes(WORK[y].th)-TALK.includes(WORK[x].th)),b.sketch||[],b.event||[]];while(a.some(x=>x.length))a.forEach(x=>{if(x.length)out.push(x.shift())});return out.concat(b.series||[])})();
 let open=false;
 function renderFilters(){
   $("#filters").innerHTML=Object.keys(GROUPS).map(k=>{const n=k==="all"?MORE.length:MORE.filter(i=>KIND[WORK[i].g]===k).length;return n?`<button class="chip noimg" type="button" data-f="${k}" aria-pressed="${k===filter}"><bdi>${k==="all"?T[lang].all:nm(GROUPS[k])}</bdi><span class="n tc">${n}</span></button>`:""}).join("");
@@ -927,7 +935,7 @@ $$("[data-count]").forEach(el=>{el.dataset.final=el.textContent.trim();el._num=p
 
 /* clicks */
 document.addEventListener("click",e=>{
-  const jp=e.target.closest("[data-jump]");if(jp){e.preventDefault();const el=document.getElementById(JUMP[jp.dataset.jump]||"job-"+jp.dataset.jump);if(el){el.classList.add("in");el.scrollIntoView({behavior:RM?"auto":"smooth",block:el.matches(".row")?"center":"start"});if(el.matches(".row")){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}}return}
+  const jp=e.target.closest("[data-jump]");if(jp){e.preventDefault();const el=document.getElementById(JUMP[jp.dataset.jump]);if(el){el.classList.add("in");el.scrollIntoView({behavior:RM?"auto":"smooth",block:el.matches(".row")?"center":"start"});if(el.matches(".row")){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}}return}
   const f=e.target.closest("[data-f]");if(f){filter=f.dataset.f;open=false;renderFilters();renderGrid(true);return}
   if(e.target.closest("#moreBtn")){open=!open;renderGrid(true);if(!open)$("#gallery").scrollIntoView();return}
   const ph=e.target.closest("[data-ph]");if(ph){openPhoto(+ph.dataset.ph);return}
